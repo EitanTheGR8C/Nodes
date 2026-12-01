@@ -21,11 +21,74 @@ namespace LinkChain
             //TestCircular(); // for circular 
             //TestChainCycles(); // for chain cycles
             //PolynomialTests.RunAll(); // for polymoial
+            //NodeUtilsRecursiveTests.RunAll();// for node utils recursive
             #endregion old work
-            NodeUtilsRecursiveTests.RunAll();
+            TestSimpleList();
+
 
         }
 
+
+
+        //Simple List
+        #region Simple List
+        public static void TestSimpleList()
+        {
+            Console.WriteLine("=== Test_SimpleListSpeed ===");
+            Test_SimpleListSpeed();
+            Console.WriteLine("\n=== Test_SimpleList ===");
+            Test_SimpleList();
+            Console.WriteLine("\n=== Test_Bounds ===");
+            Test_Bounds();
+
+        }
+        public static void Test_SimpleListSpeed()
+        {
+            SimpleList<int> sl = new SimpleList<int>();
+            for (int i = 0; i < 30000; i++)
+                sl.Append(i);
+
+            Stopwatch sw = Stopwatch.StartNew();
+            long sum = 0;
+            for (int i = 0; i < sl.Length; i++)
+                sum += sl[i];
+            sw.Stop();
+
+            Console.WriteLine("sum = " + sum + ", time = " + sw.ElapsedMilliseconds + " ms");
+        }
+
+        public static void Test_SimpleList()
+        {
+            SimpleList<string> sl = new SimpleList<string>();
+            sl.Append("ophir");
+            sl.Append("shavit");
+            sl.Append("Cyber");
+            sl.Append("Teacher");
+            sl.Append("in");
+            sl.Append("Hertzog");
+
+            Console.WriteLine(sl);
+            string x = sl[3];
+            Console.WriteLine(x);
+            sl[3] = "Manager";
+            Console.WriteLine(sl[3]);
+            Console.WriteLine(sl);
+
+            for (int i = 0; i < sl.Length; i++)
+                Console.WriteLine(sl[i]);
+        }
+
+        public static void Test_Bounds()
+        {
+            SimpleList<int> sl = new SimpleList<int>();
+            for (int i = 0; i < 10; i++)
+                sl.Append(i * 10);
+
+            Console.WriteLine(sl[-1]);    // option 2: 0
+            Console.WriteLine(sl[100]);   // option 2: 90
+        }
+        #endregion Simple List
+        //Simple List
 
         #region old checks
 

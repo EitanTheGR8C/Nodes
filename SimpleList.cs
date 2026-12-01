@@ -11,7 +11,8 @@ namespace LinkChain
         private Node<T> node;      // head of the list
         private int length;        // number of items
 
-        // TODO Part B: private Node<T> lastNode;  private int lastIndex;
+        private Node<T> lastNode;//Part 2
+        private int lastIndex;//Part 2
 
         public int Length
         {
@@ -22,6 +23,9 @@ namespace LinkChain
         {
             this.length = 0;
             this.node = null;
+            //Part 2:
+            this.lastNode = null;
+            this.lastIndex = 0;
         }
 
         public void Append(T val)
@@ -39,8 +43,26 @@ namespace LinkChain
             current.SetNext(toAdd);
         }
 
-        // TODO Part B: private Node<T> GetNode(int i)
-
+        // Part2:
+        private Node<T> GetNode(int i)
+        {
+            Node<T> cur = this.node;
+            int k = 0;
+            if (this.lastNode != null && i >= this.lastIndex)
+            {
+                cur = this.lastNode;
+                k = this.lastIndex;
+            }
+            while (k < i)
+            {
+                cur = cur.GetNext();
+                k++;
+            }
+            this.lastNode = cur;
+            this.lastIndex = i;
+            return cur;
+        }
+        /* === old ===
         public T this[int i]
         {
             get
@@ -60,6 +82,23 @@ namespace LinkChain
                 for (int k = 0; k < i; k++)
                     cur = cur.GetNext();
                 cur.SetValue(value);
+            }
+        }*/
+
+        //Changed for part 2
+        public T this[int i]
+        {
+            get
+            {
+                if (i < 0 || i >= length)
+                    return default(T);
+                return GetNode(i).GetValue();
+            }
+            set
+            {
+                if (i < 0 || i >= length)
+                    return;
+                GetNode(i).SetValue(value);
             }
         }
 
