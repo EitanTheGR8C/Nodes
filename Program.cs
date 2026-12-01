@@ -23,8 +23,8 @@ namespace LinkChain
             //PolynomialTests.RunAll(); // for polymoial
             //NodeUtilsRecursiveTests.RunAll();// for node utils recursive
             #endregion old work
-            TestSimpleList();
-
+            //TestSimpleList(); //for Simple List (no extra)
+            TestAllSimpleList(); //for Simple List (with extra)
 
         }
 
@@ -32,6 +32,64 @@ namespace LinkChain
 
         //Simple List
         #region Simple List
+        public static void TestAllSimpleList()
+        {
+            TestSimpleList();
+            Console.WriteLine();
+            Test_SimpleListExtra();
+        }
+        public static void Test_SimpleListExtra()
+        {
+            Console.WriteLine("=== Test_SimpleListExtra ===");
+            SimpleList<string> list = new SimpleList<string>();
+            list.Append("a");
+            list.Append("b");
+            list.Append("c");
+
+            // IndexOf / Contains
+            bool ok1 = list.IndexOf("a") == 0;
+            bool ok2 = list.IndexOf("c") == 2;
+            bool ok3 = list.IndexOf("x") == -1;
+            bool ok4 = list.Contains("b");
+            bool ok5 = !list.Contains("x");
+            Check("IndexOf first", ok1);
+            Check("IndexOf last", ok2);
+            Check("IndexOf missing", ok3);
+            Check("Contains true", ok4);
+            Check("Contains false", ok5);
+
+            // Insert: start, middle, end
+            list.Insert(0, "s");      // s a b c
+            bool ok6 = list[0] == "s" && list[1] == "a" && list.Length == 4;
+            list.Insert(2, "m");      // s a m b c
+            bool ok7 = list[2] == "m" && list[3] == "b" && list.Length == 5;
+            list.Insert(5, "e");      // s a m b c e
+            bool ok8 = list[5] == "e" && list.Length == 6;
+            list.Insert(99, "z");     // out of range, nothing
+            bool ok9 = list.Length == 6 && !list.Contains("z");
+            Check("Insert start", ok6);
+            Check("Insert middle", ok7);
+            Check("Insert end", ok8);
+            Check("Insert out of range", ok9);
+
+            // RemoveAt: start, middle, end
+            list.RemoveAt(0);         // a m b c e
+            bool ok10 = list[0] == "a" && list.Length == 5;
+            list.RemoveAt(1);         // a b c e
+            bool ok11 = list[1] == "b" && list.Length == 4;
+            list.RemoveAt(3);         // a b c
+            bool ok12 = list[2] == "c" && list.Length == 3;
+            list.RemoveAt(-1);        // out of range, nothing
+            list.RemoveAt(3);
+            bool ok13 = list.Length == 3;
+            Check("RemoveAt start", ok10);
+            Check("RemoveAt middle", ok11);
+            Check("RemoveAt end", ok12);
+            Check("RemoveAt out of range", ok13);
+
+            Check("All extra", ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8
+                && ok9 && ok10 && ok11 && ok12 && ok13);
+        }
         public static void TestSimpleList()
         {
             Console.WriteLine("=== Test_SimpleListSpeed ===");
@@ -56,7 +114,6 @@ namespace LinkChain
 
             Console.WriteLine("sum = " + sum + ", time = " + sw.ElapsedMilliseconds + " ms");
         }
-
         public static void Test_SimpleList()
         {
             SimpleList<string> sl = new SimpleList<string>();
@@ -77,7 +134,6 @@ namespace LinkChain
             for (int i = 0; i < sl.Length; i++)
                 Console.WriteLine(sl[i]);
         }
-
         public static void Test_Bounds()
         {
             SimpleList<int> sl = new SimpleList<int>();

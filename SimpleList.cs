@@ -113,5 +113,80 @@ namespace LinkChain
             }
             return s;
         }
+
+
+        // Part C (extra)
+        public int IndexOf(T item)
+        {
+            int toReturn = -1;
+            if (this.node != null)
+            {
+                toReturn = 0;
+                Node<T> current = this.node;
+                while (current != null && !current.GetValue().Equals(item))
+                {
+                    current = current.GetNext();
+                    toReturn++;
+                }
+                if(current == null)
+                    toReturn = -1;
+            }
+
+            return toReturn;
+        }
+        public bool Contains(T item)
+        {
+            if (IndexOf(item) == -1)
+                return false;
+            return true;
+        }
+        public void Insert(int index, T item)
+        {
+            if (index < 0 || index > length)
+                return;
+            Node<T> toAdd = new Node<T>(item);
+            if (index == 0)
+            {
+                toAdd.SetNext(this.node);
+                this.node = toAdd;
+            }
+            else if (index == length)
+            {
+                Node<T> last = GetNode(this.length - 1);
+                last.SetNext(toAdd);
+            }
+            else
+            {
+                Node<T> toGetTo = GetNode(index);
+                Node<T> current = this.node;
+                while (current.GetNext() != toGetTo)
+                {
+                    current = current.GetNext();
+                }
+                current.SetNext(toAdd);
+                toAdd.SetNext(toGetTo);
+
+            }
+            this.lastNode = null;
+            this.lastIndex = 0;
+            this.length++;
+        }
+        public void RemoveAt(int index)
+        {
+            if (index < 0 || index >= length)
+                return;
+            if (index == 0)
+            {
+                this.node = this.node.GetNext();
+            }
+            else
+            {
+                Node<T> prev = GetNode(index - 1);
+                prev.SetNext(prev.GetNext().GetNext());
+            }
+            this.length--;
+            this.lastNode = null;
+            this.lastIndex = 0;
+        }
     }
 }
