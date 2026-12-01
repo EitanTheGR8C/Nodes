@@ -96,6 +96,8 @@ namespace LinkChain
             Test_SimpleListSpeed();
             Console.WriteLine("\n=== Test_SimpleList ===");
             Test_SimpleList();
+            Console.WriteLine("\n=== Test_NonSequential ===");
+            Test_NonSequential();
             Console.WriteLine("\n=== Test_Bounds ===");
             Test_Bounds();
 
@@ -133,6 +135,19 @@ namespace LinkChain
 
             for (int i = 0; i < sl.Length; i++)
                 Console.WriteLine(sl[i]);
+        }
+        public static void Test_NonSequential()
+        {
+            SimpleList<int> sl = new SimpleList<int>();
+            for (int i = 0; i < 10; i++)
+                sl.Append(i * 10);
+
+            Console.WriteLine(sl[4]);
+            Console.WriteLine(sl[1]);
+            Console.WriteLine(sl[5]);
+            Console.WriteLine(sl[0]);
+            Console.WriteLine(sl[9]);
+            Console.WriteLine(sl[2]);
         }
         public static void Test_Bounds()
         {

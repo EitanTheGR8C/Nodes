@@ -10,9 +10,9 @@ namespace LinkChain
     {
         private Node<T> node;      // head of the list
         private int length;        // number of items
-
         private Node<T> lastNode;//Part 2
         private int lastIndex;//Part 2
+        private Node<T> tail;
 
         public int Length
         {
@@ -26,9 +26,11 @@ namespace LinkChain
             //Part 2:
             this.lastNode = null;
             this.lastIndex = 0;
+            this.tail = null;
         }
 
-        public void Append(T val)
+        //old - before extra
+        /*public void Append(T val)
         {
             this.length++;
             if (this.node == null)
@@ -41,6 +43,19 @@ namespace LinkChain
             { current = current.GetNext(); }
             Node<T> toAdd = new Node<T>(val);
             current.SetNext(toAdd);
+        }*/
+        public void Append(T val)//changed for extra
+        {
+            this.length++;
+            if (this.node == null)
+            {
+                this.node = new Node<T>(val);
+                this.tail = this.node;
+                return;
+            }
+            Node<T> toAdd = new Node<T>(val);
+            this.tail.SetNext(toAdd);
+            this.tail = toAdd;
         }
 
         // Part2:
@@ -149,23 +164,19 @@ namespace LinkChain
             {
                 toAdd.SetNext(this.node);
                 this.node = toAdd;
+                if (this.length == 0)
+                    this.tail = toAdd;
             }
             else if (index == length)
             {
-                Node<T> last = GetNode(this.length - 1);
-                last.SetNext(toAdd);
+                this.tail.SetNext(toAdd);
+                this.tail = toAdd;
             }
             else
             {
-                Node<T> toGetTo = GetNode(index);
-                Node<T> current = this.node;
-                while (current.GetNext() != toGetTo)
-                {
-                    current = current.GetNext();
-                }
-                current.SetNext(toAdd);
-                toAdd.SetNext(toGetTo);
-
+                Node<T> prev = GetNode(index - 1);
+                toAdd.SetNext(prev.GetNext());
+                prev.SetNext(toAdd);
             }
             this.lastNode = null;
             this.lastIndex = 0;
@@ -178,15 +189,19 @@ namespace LinkChain
             if (index == 0)
             {
                 this.node = this.node.GetNext();
+                if (this.length == 1)
+                    this.tail = null;
             }
             else
             {
                 Node<T> prev = GetNode(index - 1);
                 prev.SetNext(prev.GetNext().GetNext());
+                if (index == length - 1)
+                    this.tail = prev;
             }
-            this.length--;
             this.lastNode = null;
             this.lastIndex = 0;
+            this.length--;
         }
     }
 }
