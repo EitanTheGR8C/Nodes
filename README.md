@@ -1,12 +1,13 @@
 # LinkChain
 
-A C# console project about **linked lists**. It is built around a generic `Node<T>` class and includes a library of list algorithms (iterative and recursive), a set of loop-free recursive exercises with a test suite, circular lists, chains with cycles (tortoise and hare), a copy constructor, polynomial operations, and a few "real-world" exercises (marathon runners, cards, perfumes) that use linked lists as their data structure.
+A C# console project about **linked lists**. It is built around a generic `Node<T>` class and includes a library of list algorithms (iterative and recursive), a set of loop-free recursive exercises with a test suite, circular lists, chains with cycles (tortoise and hare), a copy constructor, a generic `SimpleList<T>` class, polynomial operations, and a few "real-world" exercises (marathon runners, cards, perfumes) that use linked lists as their data structure.
 
 ## Project Structure
 
 ```
 LinkChain/
 ├── Node.cs          # Generic Node<T> class + copy constructor
+├── SimpleList.cs    # Generic list built on Node<T> (saved position + tail)
 ├── NodeUtils.cs     # List algorithms (build, print, sum, sort, merge, reverse...)
 ├── NodeUtilsRecursive.cs # Recursive list exercises (no loops)
 ├── NodeUtilsRecursiveTests.cs # Tests for NodeUtilsRecursive
@@ -148,6 +149,38 @@ A set of exercises on `Node<T>` lists written **without loops**: all repetition 
 Space is the depth of the call stack. For `MergeSort` the deepest stack comes from the helpers (`Length`, `MergeSorted`, `Split`), not from the halving, which is only about log n deep.
 
 `NodeUtilsRecursiveTests.RunAll()` runs every method above on fixed examples (including an empty list and a single node) and on seeded random lists, and prints the number of passed and failed checks. It compares the result against a simple model, checks that the same node objects are reused (no new nodes, except the one extra node `AddOne` may create), and that `IsPalindrome` does not change the list. For `MergeSort` and `InsertionSortRecursive` it checks the sorted order and that no node is lost or created. A failing check prints the input, the expected list and the actual list. A passing summary is good evidence, not a proof for every possible input.
+
+### 9. SimpleList - `SimpleList.cs`
+A generic list class `SimpleList<T>` built on top of `Node<T>`. It keeps the head, the length, a saved position (for fast indexing) and a **tail** pointer (for fast adding at the end).
+
+| Member | What it does | Time |
+| --- | --- | --- |
+| `Length` | Number of items | O(1) |
+| `Append(val)` | Adds an item at the end, using `tail` (no walk to the end) | O(1) |
+| `this[i]` get / set | Reads / changes item `i`. Out of range: get returns `default(T)`, set does nothing | O(1) if moving forward from the last access, otherwise O(i) |
+| `IndexOf(item)` | Index of the first match, or -1 | O(n) |
+| `Contains(item)` | `true` if the item is in the list | O(n) |
+| `Insert(index, item)` | Inserts at `index` (0 to Length). Out of range: does nothing | O(1) at the start or end, otherwise O(index) |
+| `RemoveAt(index)` | Removes the item at `index`. Out of range: does nothing | O(1) at the start, otherwise O(index) |
+| `ToString()` | `Length: n` and then one item per line | O(n) |
+
+#### How it works
+- **Saved position (Part 2):** `GetNode(i)` remembers the last node it reached (`lastNode`, `lastIndex`). If the next index is the same or bigger, it continues from there instead of starting from the head. A loop that goes over the list in order is O(n) in total instead of O(n²).
+- **Tail pointer (extra):** `tail` always points to the last node. `Append` and `Insert` at the end use it directly. `Insert` into an empty list sets it, and `RemoveAt` updates it when the last item is removed (`tail = prev`) or the list becomes empty (`tail = null`).
+- **Reset after changes:** `Insert` and `RemoveAt` clear the saved position (`lastNode = null`, `lastIndex = 0`) because it may no longer be right.
+
+```csharp
+SimpleList<string> list = new SimpleList<string>();
+list.Append("ophir");
+list.Append("shavit");
+list.Insert(1, "Cyber");   // ophir, Cyber, shavit
+list.RemoveAt(0);          // Cyber, shavit
+Console.WriteLine(list.IndexOf("shavit")); // 1
+Console.Write(list);       // Length: 2 ...
+```
+
+#### Tests
+`Test_SimpleListSpeed`, `Test_SimpleList`, `Test_NonSequential`, `Test_Bounds` and `Test_SimpleListExtra` check the class. The speed test sums a long list by index (about 2 ms with the saved position). The extra test prints `OK` for `IndexOf`, `Contains`, `Insert` (start, middle, end, out of range) and `RemoveAt` (start, middle, end, out of range).
 
 ## Running the Project
 
