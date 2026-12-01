@@ -191,7 +191,7 @@ The current `Main` runs the recursive exercise tests:
 ```csharp
 static void Main(string[] args)
 {
-    NodeUtilsRecursiveTests.RunAll();
+    TestAllSimpleList();;
 }
 ```
 
