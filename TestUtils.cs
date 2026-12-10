@@ -532,6 +532,16 @@ namespace LinkChain
             // test 4: empty list
             Console.WriteLine($"MaxNegativeSeq(null): {NodeUtils.MaxNegativeSeq(null)}"); // expect 0
 
+            // test 5: the run at the end is shorter
+            Node<int> l5 = NodeUtils.CreateListFromArray(new int[] { -1, -2, -3, 4, -5, -6 });
+            Console.Write("list 5: "); NodeUtils.PrintList(l5);
+            Console.WriteLine($"MaxNegativeSeq: {NodeUtils.MaxNegativeSeq(l5)}"); // expect 3
+
+            // test 6: the run at the end is the longest
+            Node<int> l6 = NodeUtils.CreateListFromArray(new int[] { -1, 2, -3, -4, 5, -6, -7, -8 });
+            Console.Write("list 6: "); NodeUtils.PrintList(l6);
+            Console.WriteLine($"MaxNegativeSeq: {NodeUtils.MaxNegativeSeq(l6)}"); // expect 3
+
             Console.WriteLine();
         }
 

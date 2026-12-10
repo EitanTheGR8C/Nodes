@@ -54,8 +54,8 @@ namespace LinkChain
             }
             else
             {
-                Node<T> new_node = new Node<T>(arr[index], CreateListFromArrayR(arr, index + 1));
-                return new_node;
+                Node<T> newNode = new Node<T>(arr[index], CreateListFromArrayR(arr, index + 1));
+                return newNode;
             }
         }
 
@@ -522,19 +522,19 @@ namespace LinkChain
             }
             double avg = 1.0 * sum / cnt;
             lst = head;
-            int bellow_cnt = 0;
-            int above_cnt = 0;
+            int belowCnt = 0;
+            int aboveCnt = 0;
             while (lst != null)
             {
                 if(lst.GetValue() * 1.0 < avg)
-                    bellow_cnt++;
+                    belowCnt++;
                 if(lst.GetValue() * 1.0 > avg)
-                    above_cnt++;
+                    aboveCnt++;
                 lst = lst.GetNext();
             }
 
 
-            if(bellow_cnt == above_cnt)
+            if(belowCnt == aboveCnt)
                 return true;
             else
                 return false;
@@ -588,40 +588,40 @@ namespace LinkChain
         /// אותה למקום המתאים כדי לשמר את המיון. מחזירה הפנייה לראש הרשימה המעודכנת.
         /// הרשימה שהתקבלה עשויה להיות ריקה.
         /// </summary>
-        public static Node<int> Insert2SortedList(Node<int> lst, int val)//כתוב כי מקבלת רשימה אינה ריקה וממוינת ולכן אין צורך לבדיקה (על פי הוראות העבודה)
+        public static Node<int> Insert2SortedList(Node<int> lst, int val)
         {
-            Node<int> to_add = new Node<int>(val);
+            Node<int> toAdd = new Node<int>(val);
             if (lst == null)
-                return to_add;
+                return toAdd;
 
             Node<int> curr = lst;
             Node<int> head = lst;
-            bool to_add_Ishead = false;
+            bool toAddIsHead = false;
 
             if (val < lst.GetValue())
             {
-                to_add.SetNext(lst);
-                to_add_Ishead = true;
+                toAdd.SetNext(lst);
+                toAddIsHead = true;
             }
 
             lst = lst.GetNext();
-            while (lst != null && !to_add_Ishead)
+            while (lst != null && !toAddIsHead)
             {
                 if (val >= curr.GetValue() && val < lst.GetValue())
                 {
-                    to_add.SetNext(lst);
-                    curr.SetNext(to_add);
+                    toAdd.SetNext(lst);
+                    curr.SetNext(toAdd);
                     break;
                 }
                 curr = lst;
                 lst = lst.GetNext();
             }
 
-            if (to_add_Ishead)
-                return to_add;
+            if (toAddIsHead)
+                return toAdd;
 
-            if (to_add.GetNext() == null)
-                curr.SetNext(to_add);
+            if (toAdd.GetNext() == null)
+                curr.SetNext(toAdd);
 
             return head;
         }
@@ -666,12 +666,6 @@ namespace LinkChain
             Node<T> following = null;
             Node<T> ahead = lst.GetNext();
 
-            if (!ahead.HasNext())
-            {
-                ahead.SetNext(lst);
-                lst.SetNext(null);
-                return ahead;
-            }
             lst.SetNext(null);
             following = lst;
             lst = ahead;
@@ -702,23 +696,23 @@ namespace LinkChain
         {
             if (lst == null)
                 return 0;
-            int current_neg_seq = 0;
-            int max_neg_seq = 0;
+            int currentNegSeq = 0;
+            int maxNegSeq = 0;
             while (lst != null)
             {
 
                 if (lst.GetValue() < 0)
-                    current_neg_seq++;
+                    currentNegSeq++;
                 else
-                    current_neg_seq = 0;
+                    currentNegSeq = 0;
 
-                if (current_neg_seq > max_neg_seq)
-                    max_neg_seq = current_neg_seq;
+                if (currentNegSeq > maxNegSeq)
+                    maxNegSeq = currentNegSeq;
 
                 lst = lst.GetNext();
             }
 
-            return max_neg_seq;
+            return maxNegSeq;
         }
 
         // ============================================================
@@ -797,19 +791,19 @@ namespace LinkChain
             if (lst2 == null)
                 return lst1;
 
-            Node<int> Head_to_return;
-            Node<int> Following;
+            Node<int> headToReturn;
+            Node<int> following;
 
             if (lst1.GetValue() <= lst2.GetValue())
             {
-                Head_to_return = lst1;
-                Following = lst1;
+                headToReturn = lst1;
+                following = lst1;
                 lst1 = lst1.GetNext();
             }
             else
             {
-                Head_to_return = lst2;
-                Following = lst2;
+                headToReturn = lst2;
+                following = lst2;
                 lst2 = lst2.GetNext();
             }
 
@@ -817,20 +811,20 @@ namespace LinkChain
             {
                 if (lst1.GetValue() <= lst2.GetValue())
                 {
-                    Following.SetNext(lst1);
+                    following.SetNext(lst1);
                     lst1 = lst1.GetNext();
                 }
                 else
                 {
-                    Following.SetNext(lst2);
+                    following.SetNext(lst2);
                     lst2 = lst2.GetNext();
                 }
-                Following = Following.GetNext();
+                following = following.GetNext();
             }
 
-            Following.SetNext(lst1 != null ? lst1 : lst2);
+            following.SetNext(lst1 != null ? lst1 : lst2);
 
-            return Head_to_return;
+            return headToReturn;
         }
 
         // ============================================================
@@ -850,9 +844,9 @@ namespace LinkChain
             {
                 if (lst.GetValue() == val)
                 {
-                    Node<int> lst_next = lst.GetNext();
+                    Node<int> lstNext = lst.GetNext();
                     lst.SetNext(r);
-                    r.SetNext(lst_next);
+                    r.SetNext(lstNext);
                     break;
                 }
                 lst = lst.GetNext();
@@ -932,13 +926,11 @@ namespace LinkChain
                 if (head.GetValue() < lst.GetValue())
                 {
                     head.SetNext(null);
-                    lst = null;
                     return head;
                 }
                 else
                 {
                     head.SetNext(null);
-                    head = null;
                     return lst;
                 }
             }
@@ -961,13 +953,11 @@ namespace LinkChain
                 }
                 prev.SetNext(next);
                 lst.SetNext(null);
-                lst = null;
             }
             else//odd
             {
                 Node<int> prev = lst;
                 lst = lst.GetNext();
-                prev = null;
                 head = lst;
                 while (lst.GetNext().HasNext())
                 {
@@ -975,7 +965,6 @@ namespace LinkChain
                 }
                 Node<int> last = lst.GetNext();
                 lst.SetNext(null);
-                last = null;
             }
 
             return head;
@@ -994,7 +983,7 @@ namespace LinkChain
         /// </summary>
         public static Node<int> RemoveCommon(Node<int> chain1, Node<int> chain2)
         {
-            int num_in_common = 0;
+            int numInCommon = 0;
             Node<int> head = chain1;
             Node<int> prev = null;
             Node<int> curr = chain1;
@@ -1003,7 +992,7 @@ namespace LinkChain
             {
                 if (chain2 != null && IsExist(chain2, curr.GetValue()))
                 {
-                    num_in_common++;
+                    numInCommon++;
                     if (prev == null)
                         head = curr.GetNext();
                     else
@@ -1016,7 +1005,7 @@ namespace LinkChain
                 curr = curr.GetNext();
             }
 
-            Node<int> countNode = new Node<int>(num_in_common);
+            Node<int> countNode = new Node<int>(numInCommon);
             if (head == null)
                 head = countNode;
             else
