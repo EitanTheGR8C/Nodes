@@ -518,13 +518,16 @@ namespace LinkChain
         }
         public static bool NoSharedNodes(Node<int> a, Node<int> b)
         {
-            while (a != null && b != null)
+            while (a != null)
             {
-                if (ChainCycles.ReferenceEquals(a, b))
-                    return false;// same object -> shared node
-
+                Node<int> currentB = b;
+                while (currentB != null)
+                {
+                    if (ChainCycles.ReferenceEquals(a, currentB))
+                        return false;
+                    currentB = currentB.GetNext();
+                }
                 a = a.GetNext();
-                b = b.GetNext();
             }
 
             return true;
@@ -577,10 +580,10 @@ namespace LinkChain
 
         //Marathon
         #region Mrtn
-        static int CountConsecutiveRunners(MrtnRace ThisRace)//Gets list of runners from a race (MrtnRace ThisRace), and returns how many runners have been running consecutivly since starting to run (at least 3 years)
+        static int CountConsecutiveRunners(MrtnRace thisRace)//Gets list of runners from a race (MrtnRace thisRace), and returns how many runners have been running consecutivly since starting to run (at least 3 years)
         {
             int cnt = 0;
-            Node<MrtnRunner> pos = ThisRace.GetLstM();
+            Node<MrtnRunner> pos = thisRace.GetLstM();
 
             while (pos != null)
             {

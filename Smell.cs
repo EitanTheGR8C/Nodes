@@ -9,26 +9,26 @@ namespace LinkChain
 {
     internal class Smell
     {
-        private string essence_name;
+        private string essenceName;
         private int intensity;// from 1 to 10 - full num
-        private int concentration_essence; //percentages - %
+        private int concentrationEssence; //percentages - %
 
-        public Smell(string essence_name, int intensity, int concentration_essence)
+        public Smell(string essenceName, int intensity, int concentrationEssence)
         {
-            this.essence_name = essence_name;
+            this.essenceName = essenceName;
             this.intensity = intensity;//as writen in project file - no need to check if amount of intensty is actually 1 to 10.
-            this.concentration_essence = concentration_essence;//as writen in project file - no need to check if percentages of concertration is actually 1 to 100 percent.
+            this.concentrationEssence = concentrationEssence;//as writen in project file - no need to check if percentages of concertration is actually 1 to 100 percent.
         }
         public Smell(Smell other)
         {
-            this.essence_name = other.essence_name;
+            this.essenceName = other.essenceName;
             this.intensity = other.intensity;
-            this.concentration_essence = other.concentration_essence;
+            this.concentrationEssence = other.concentrationEssence;
         }
 
         public string GetEssemceName()
         {
-            return this.essence_name;
+            return this.essenceName;
         }
         public int GetIntensity()
         {
@@ -36,12 +36,12 @@ namespace LinkChain
         }
         public int GetConcentrationEssence()
         {
-            return this.concentration_essence;
+            return this.concentrationEssence;
         }
 
         public bool IsSame(Smell other)
         {
-            if ((other.essence_name == this.essence_name) && (other.intensity == this.intensity))
+            if ((other.essenceName == this.essenceName) && (other.intensity == this.intensity))
                 return true;
             else
                 return false;
@@ -49,9 +49,9 @@ namespace LinkChain
 
         public override string ToString()
         {
-            return "Essence name: " + this.essence_name + "\n" +
+            return "Essence name: " + this.essenceName + "\n" +
                    "Intensity: " + this.intensity + "\n" +
-                   "Concentration in essence: " + this.concentration_essence;
+                   "Concentration in essence: " + this.concentrationEssence;
         }
     }
 }

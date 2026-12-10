@@ -9,20 +9,20 @@ namespace LinkChain
 {
     internal class Perfume
     {
-        private string perfume_name;
+        private string perfumeName;
         private string manufacturer;
         private Node<Smell> smells;
 
-        public Perfume(string perfume_name, string manufacturer)
+        public Perfume(string perfumeName, string manufacturer)
         {
-            this.perfume_name = perfume_name;
+            this.perfumeName = perfumeName;
             this.manufacturer = manufacturer;
             this.smells = null;
 
         }
 
         public string GetPerfumeName()
-        { return this.perfume_name; }
+        { return this.perfumeName; }
         public string GetManufacturer()
         { return this.manufacturer; }
         public Node<Smell> GetSmells()
@@ -32,22 +32,22 @@ namespace LinkChain
         {
             this.smells = new Node<Smell>(smell, this.smells);
         }
-        public void AddSmell(string essence_name, int intensity, int concentration_essence)
+        public void AddSmell(string essenceName, int intensity, int concentrationEssence)
         {
-            Smell new_smell = new Smell(essence_name, intensity, concentration_essence);
-            this.smells = new Node<Smell>(new_smell, this.smells);
+            Smell newSmell = new Smell(essenceName, intensity, concentrationEssence);
+            this.smells = new Node<Smell>(newSmell, this.smells);
         }
 
         public bool Is100Percent()
         {
-            int cocentration_cnt = 0;
+            int concentrationCount = 0;
             Node<Smell> concentrations = this.smells;
             while (concentrations != null)
             {
-                cocentration_cnt += concentrations.GetValue().GetConcentrationEssence();
+                concentrationCount += concentrations.GetValue().GetConcentrationEssence();
                 concentrations = concentrations.GetNext();
             }
-            if(cocentration_cnt == 100)
+            if(concentrationCount == 100)
                 return true;
             return false;
         }
@@ -90,7 +90,7 @@ namespace LinkChain
 
         public override string ToString()
         {
-            string str = "Perfume: " + this.perfume_name + ", company: " + this.manufacturer + "\nSmells:\n";
+            string str = "Perfume: " + this.perfumeName + ", company: " + this.manufacturer + "\nSmells:\n";
             Node<Smell> pos = this.smells;
             while (pos != null)
             {
