@@ -13,7 +13,7 @@ namespace LinkChain
         static void Main(string[] args)
         {
             #region old work
-            //TestUtils.RunAll(); //from first part of the project
+            TestUtils.RunAll(); //from first part of the project
             //TestPerfume(); // for perfume 
             //TestGroupCards(); // for cards
             //TestMarathon(); //for marathon
@@ -24,7 +24,7 @@ namespace LinkChain
             //NodeUtilsRecursiveTests.RunAll();// for node utils recursive
             #endregion old work
             //TestSimpleList(); //for Simple List (no extra)
-            TestAllSimpleList(); //for Simple List (with extra)
+            //TestAllSimpleList(); //for Simple List (with extra)
 
         }
 

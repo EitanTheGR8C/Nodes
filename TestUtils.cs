@@ -301,7 +301,7 @@ namespace LinkChain
             Console.WriteLine("===== Test_PrintBetween =====");
 
             Node<int> l1 = NodeUtils.CreateListFromArray(new int[] { 10, 20, 30, 40, 50, 60 });
-            Console.Write("full list: "); NodeUtils.PrintList(l1);
+            Console.Write("list 1: "); NodeUtils.PrintList(l1);
 
             // test 1: start to middle (1 to 3)
             Console.WriteLine("PrintBetween(1, 3):");
@@ -314,6 +314,22 @@ namespace LinkChain
             // test 3: single element position (2 to 2)
             Console.WriteLine("PrintBetween(2, 2):");
             NodeUtils.PrintBetween(l1, 2, 2);
+
+            // test 4: whole list, including the first and last elements
+            Node<int> l2 = NodeUtils.CreateListFromArray(new int[] { 7, -2, 14 });
+            Console.Write("list 2: "); NodeUtils.PrintList(l2);
+            Console.WriteLine("PrintBetween(1, 3):");
+            NodeUtils.PrintBetween(l2, 1, 3); // should print 7, -2, 14
+
+            // test 5: a list with only one element
+            Node<int> l3 = NodeUtils.CreateListFromArray(new int[] { 42 });
+            Console.Write("list 3: "); NodeUtils.PrintList(l3);
+            Console.WriteLine("PrintBetween(1, 1):");
+            NodeUtils.PrintBetween(l3, 1, 1); // should print 42
+
+            // extra test: no positions in the range
+            Console.WriteLine("list 2, PrintBetween(4, 5) (no output expected):");
+            NodeUtils.PrintBetween(l2, 4, 5);
 
             Console.WriteLine();
         }

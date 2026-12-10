@@ -220,6 +220,8 @@ namespace LinkChain
         /// </summary>
         public static bool IsExist(Node<int> ls, int val)
         {
+            if(ls == null)
+                return false;
             if (!ls.HasNext())
             {
                 if (val == ls.GetValue())
@@ -240,6 +242,8 @@ namespace LinkChain
         /// </summary>
         public static bool IsExistR(Node<int> ls, int val)
         {
+            if (ls == null)
+                return false;
             if (!ls.HasNext())
             {
                 if (val == ls.GetValue())
