@@ -35,7 +35,7 @@ namespace LinkChain
             if (lst == null)
                 return null;
             Node<int> head = lst;
-            while (lst.HasNext())
+            while (lst.GetNext() != null)
             {
                 lst = lst.GetNext();
             }
@@ -225,17 +225,17 @@ namespace LinkChain
                 
                 if (lst.GetNext().GetValue() % 2 == 0)
                 {
-                    Node<int> ToAdd = new Node<int>(lst.GetNext().GetValue() - 1, lst.GetNext());
-                    lst.SetNext(ToAdd);
+                    Node<int> newNode = new Node<int>(lst.GetNext().GetValue() - 1, lst.GetNext());
+                    lst.SetNext(newNode);
                     lst = lst.GetNext();
                 }
                 lst = lst.GetNext();
             }
             if (head.GetValue() % 2 == 0)
             {
-                Node<int> ToAdd = new Node<int>(head.GetValue() - 1, head);
-                lst.SetNext(ToAdd);
-                head = ToAdd;
+                Node<int> newNode = new Node<int>(head.GetValue() - 1, head);
+                lst.SetNext(newNode);
+                head = newNode;
             }
             
             return head;
