@@ -30,9 +30,9 @@ namespace LinkChain
                     scanner = scanner.GetNext();
                 }
 
-                Monomial temp = current.GetValue();
+                Monomial swappedTerm = current.GetValue();
                 current.SetValue(biggest.GetValue());
-                biggest.SetValue(temp);
+                biggest.SetValue(swappedTerm);
 
                 current = current.GetNext();
             }
