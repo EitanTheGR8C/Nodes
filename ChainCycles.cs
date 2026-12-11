@@ -127,6 +127,7 @@ namespace LinkChain
 
         // Question 3a - number of distinct nodes
         // Time O(n) - a constant number of passes over the chain. Space O(1) - counters only.
+        // Example: tail length 6 + cycle length 8 = total length 14.
         public static int Length(Node<int> chain)
         {
             if (chain == null)
@@ -173,9 +174,9 @@ namespace LinkChain
             // Cyclic: count from chain until you reach CycleStart(chain). That's mu.
             if (chain == null)
                 return 0;
-            Node<int> start_circle = CycleStart(chain);
+            Node<int> cycleStart = CycleStart(chain);
             int cnt = 0;
-            while (chain != start_circle)
+            while (chain != cycleStart)
             {
                 chain = chain.GetNext();
                 cnt++;

@@ -13,51 +13,51 @@ namespace LinkChain
         //Space: O(1)
         public static Node<Monomial> PolynomialSort(Node<Monomial> poly)
         {
-            Node<Monomial> p = poly;
+            Node<Monomial> current = poly;
 
-            while (p != null)
+            while (current != null)
             {
-                Node<Monomial> biggest = p;
-                Node<Monomial> q = p.GetNext();
+                Node<Monomial> biggest = current;
+                Node<Monomial> scanner = current.GetNext();
 
-                while (q != null)
+                while (scanner != null)
                 {
-                    if (q.GetValue().GetExponent() > biggest.GetValue().GetExponent())
+                    if (scanner.GetValue().GetExponent() > biggest.GetValue().GetExponent())
                     {
-                        biggest = q;
+                        biggest = scanner;
                     }
 
-                    q = q.GetNext();
+                    scanner = scanner.GetNext();
                 }
 
-                Monomial temp = p.GetValue();
-                p.SetValue(biggest.GetValue());
+                Monomial temp = current.GetValue();
+                current.SetValue(biggest.GetValue());
                 biggest.SetValue(temp);
 
-                p = p.GetNext();
+                current = current.GetNext();
             }
 
             return poly;
         }
-
+        
         //Time: O(n).
         //Space: O(1).
         public static Node<Monomial> ReduceSortedPolynomial(Node<Monomial> poly)
         {//assuming sorted
-            Node<Monomial> p = poly;
+            Node<Monomial> current = poly;
 
             // Combine terms with the same exponent.
-            while (p != null)
+            while (current != null)
             {
-                while (p.GetNext() != null && p.GetValue().GetExponent() == p.GetNext().GetValue().GetExponent())
+                while (current.GetNext() != null && current.GetValue().GetExponent() == current.GetNext().GetValue().GetExponent())
                 {
-                    int newFactor = p.GetValue().GetFactor() + p.GetNext().GetValue().GetFactor();
+                    int newFactor = current.GetValue().GetFactor() + current.GetNext().GetValue().GetFactor();
 
-                    p.GetValue().SetFactor(newFactor);
-                    p.SetNext(p.GetNext().GetNext());
+                    current.GetValue().SetFactor(newFactor);
+                    current.SetNext(current.GetNext().GetNext());
                 }
 
-                p = p.GetNext();
+                current = current.GetNext();
             }
 
             // Remove zero terms from the beginning.
@@ -67,16 +67,16 @@ namespace LinkChain
             }
 
             // Remove zero terms from the rest of the list.
-            p = poly;
-            while (p != null && p.GetNext() != null)
+            current = poly;
+            while (current != null && current.GetNext() != null)
             {
-                if (p.GetNext().GetValue().GetFactor() == 0)
+                if (current.GetNext().GetValue().GetFactor() == 0)
                 {
-                    p.SetNext(p.GetNext().GetNext());
+                    current.SetNext(current.GetNext().GetNext());
                 }
                 else
                 {
-                    p = p.GetNext();
+                    current = current.GetNext();
                 }
             }
 
@@ -108,7 +108,17 @@ namespace LinkChain
             int answer = 0;
             while (poly != null)
             {
-                answer += poly.GetValue().GetFactor() * ((int)Math.Pow(x,poly.GetValue().GetExponent()));
+                Monomial term = poly.GetValue();
+                int factor = term.GetFactor();
+                int exponent = term.GetExponent();
+                int power = 1;
+
+                for (int i = 0; i < exponent; i++)
+                {
+                    power *= x;
+                }
+
+                answer += factor * power;
                 poly = poly.GetNext();
             }
 
