@@ -64,7 +64,7 @@ namespace LinkChain
             return clone;
         }
 
-        //Space: O(n) - creates clone
+        //Space: O(n) - creates a clone
         //Time: O(n) - one while loop
         //Gets: 's' - stack 
         //Returns: size - size in the stack
@@ -80,8 +80,8 @@ namespace LinkChain
             return size;
         }
 
-        //Space: O(1) - no lists cteated
-        //Time: O(n) - one while loop
+        //Space: O(1) - no stacks cteated
+        //Time: O(n) - goes over all nodes in stack
         //Gets: 's' - stack 
         //Returns: size - size in the stack
         public static int GetSizeRec<T>(Stack<T> s)//Q4
@@ -92,46 +92,69 @@ namespace LinkChain
             }
             T value = s.Pop();
             int size = 1 + GetSizeRec<T>(s);
+            s.Push(value);
             return size;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) - creates clone 
+        //Time: O(n) - one while loop
+        //Gets: 's' - int stack
+        //Returns: 'sum' - the sum of values of all the nodes in the stack
         public static int Sum(Stack<int> s)//Q5
         {
-            // TODO
-            return 0;
+            Stack<int> clone = Clone<int>(s);
+            int sum = 0;
+            while (clone != null)
+            {
+                sum += clone.Pop();
+            }
+            return sum;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(1) - no stacks created
+        //Time: O(n) - goes over all nodes in stack
+        //Gets: 's' - stack
+        //Returns: sum - tge sum of he values
         public static int SumRec(Stack<int> s)//Q5
         {
-            // TODO
-            return 0;
+            if (s == null)
+            {
+                return 0;
+            }
+            int toAdd = s.Pop();
+            int sum = toAdd + SumRec(s);
+            s.Push(toAdd);
+            return sum;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) - creates clone  stack
+        //Time: O(n) - worst case goes through all nods in the stack
+        //Gets: 's' - stack. 'val' - value checking for
+        //Returns: 'true' if 'val' in 's' and false otherwises
         public static bool IsExist(Stack<int> s, int val)//Q6
         {
-            // TODO
+            Stack<int> clone = Clone(s);
+            while (clone != null)
+            {
+                int currentVal = clone.Pop();
+                if (currentVal == val)
+                {
+                    return true;
+                }
+            }
             return false;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(1) - no stacks or nodes created
+        //Time: O(n) - wrost case goes over all nodes in the stack
+        //Gets: 's' - stack, 'val' - value checking for
+        //Returns: 'true' if 'val' in 's' and faks otherwis
         public static bool IsExistRec(Stack<int> s, int val)//Q6
         {
-            // TODO
+            if (s == null)
+            {
+
+            }
             return false;
         }
 
