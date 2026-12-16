@@ -35,7 +35,7 @@ namespace LinkChain
         public static int SpilledOn<T>(Stack<T> from, Stack<T> to)//Q2
         {
             int cnt = 0;
-            while (from != null)
+            while (from != null && !from.IsEmpty())
             {
                 to.Push(from.Pop());
                 cnt++;
@@ -51,11 +51,11 @@ namespace LinkChain
         {
             Stack<T> clone = new Stack<T>();
             Stack<T> helper = new Stack<T>();
-            while (s != null)
+            while (!s.IsEmpty())
             {
                 helper.Push(s.Pop());
             }
-            while (helper != null)
+            while (!helper.IsEmpty())
             {
                 T value = helper.Pop();
                 clone.Push(value);
@@ -72,7 +72,7 @@ namespace LinkChain
         {
             Stack<T> copy = Clone<T>(s);
             int size = 0;
-            while (s != null)
+            while (!copy.IsEmpty())
             {
                 copy.Pop();
                 size++;
@@ -80,13 +80,13 @@ namespace LinkChain
             return size;
         }
 
-        //Space: O(1) - no stacks cteated
+        //Space:
         //Time: O(n) - goes over all nodes in stack
         //Gets: 's' - stack 
         //Returns: size - size in the stack
         public static int GetSizeRec<T>(Stack<T> s)//Q4
         {   
-            if (s == null)
+            if (s.IsEmpty())
             {
                 return 0;
             }
@@ -96,7 +96,7 @@ namespace LinkChain
             return size;
         }
 
-        //Space: O(n) - creates clone 
+        //Space: O(n) - creates clone
         //Time: O(n) - one while loop
         //Gets: 's' - int stack
         //Returns: 'sum' - the sum of values of all the nodes in the stack
@@ -104,20 +104,20 @@ namespace LinkChain
         {
             Stack<int> clone = Clone<int>(s);
             int sum = 0;
-            while (clone != null)
+            while (!clone.IsEmpty())
             {
                 sum += clone.Pop();
             }
             return sum;
         }
 
-        //Space: O(1) - no stacks created
+        //Space:
         //Time: O(n) - goes over all nodes in stack
         //Gets: 's' - stack
         //Returns: sum - tge sum of he values
         public static int SumRec(Stack<int> s)//Q5
         {
-            if (s == null)
+            if (s.IsEmpty())
             {
                 return 0;
             }
@@ -134,7 +134,7 @@ namespace LinkChain
         public static bool IsExist(Stack<int> s, int val)//Q6
         {
             Stack<int> clone = Clone(s);
-            while (clone != null)
+            while (!clone.IsEmpty())
             {
                 int currentVal = clone.Pop();
                 if (currentVal == val)
@@ -145,45 +145,148 @@ namespace LinkChain
             return false;
         }
 
-        //Space: O(1) - no stacks or nodes created
+        //Space:
         //Time: O(n) - wrost case goes over all nodes in the stack
         //Gets: 's' - stack, 'val' - value checking for
         //Returns: 'true' if 'val' in 's' and faks otherwis
         public static bool IsExistRec(Stack<int> s, int val)//Q6
         {
-            if (s == null)
+            if (s == null || s.IsEmpty())
             {
-
+                return false;
             }
-            return false;
+            if (s.Top() == val)
+            {
+                return true;
+            }
+            int secVal = s.Pop();
+            bool  isExist = IsExistRec(s, val);
+            s.Push(secVal);
+            return isExist;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) - cteates clone
+        //Time: O(n) - goes over all nodes in stack
+        //Gets: 's' - stack
+        //Returns: if sorted tahn true, otherwise false
         public static bool IsSorted(Stack<int> s)//Q7
         {
-            // TODO
-            return false;
+            Stack<int> clone = Clone(s);
+            if (s.IsEmpty())
+            {
+                return true;
+            }
+            int last = clone.Pop();
+            while (!clone.IsEmpty())
+            {
+                int current = clone.Pop();
+                if (last < current)
+                {
+                    return false;
+                }
+                last = current;
+            }
+            return true;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space:
+        //Time: O(n) - goes over all nodes in stack in wrost case
+        //Gets: 's' - stack
+        //Returns: if sorted true and otherwise false
         public static bool IsSortedRec(Stack<int> s)//Q7
         {
-            // TODO
-            return false;
+            if (s == null || s.IsEmpty())
+            {
+                return true;
+            }
+            int val1 = s.Pop();
+            if (s.IsEmpty())
+            {
+                return true;
+            }
+            int val2 = s.Top();
+            if (val1 < val2)
+            {
+                return false;
+            }
+            bool ret = IsSortedRec(s);
+            s.Push(val1);
+            return ret;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) - creates clone
+        //Time: O(n) - goes over full stack twice which means 2n becomes n
+        //Gets: 's' - stack, 'e' - value to insert
+        //Inserts 'e' at the bottom of s and keeps the other items in order.
         public static void InsertBottom<T>(Stack<T> s, T e)//Q8
         {
+            Stack<T> helper = new Stack<T>();
+            while (!s.IsEmpty())
+            {
+                helper.Push(s.Pop());
+            }
+
+            s.Push(e);
+
+            while (!helper.IsEmpty())
+            {
+                s.Push(helper.Pop());
+            }
+        }
+
+        //Space:
+        //Time: O(n)
+        //Gets: 's' - stack, 'e' - value to insert
+        //Inserts 'e' at the bottom of s and keeps the other items in order.
+        public static void InsertBottomRec<T>(Stack<T> s, T e)//Q8
+        {
+            if (s.IsEmpty())
+            {
+                s.Push(e);
+                return;
+            }
+
+            T top = s.Pop();
+            InsertBottomRec(s, e);
+            s.Push(top);
+        }
+
+        //Space:
+        //Time: O(n)
+        //Gets: s - a non-empty stack
+        //Returns: the bottom item, after removing it from s
+        public static T RemoveBottom<T>(Stack<T> s)//Q9
+        {//used as rec
+            T top = s.Pop();
+            if (s.IsEmpty())
+            {
+                return top;
+            }
+
+            T bottom = RemoveBottom(s);
+            s.Push(top);
+            return bottom;
+        }
+
+        //Space & Time: by InsertBottom
+        //Gets: 's' - stack
+        //Inserts Top value at bottom
+        public static void MoveTopToBottom<T>(Stack<T> s)//Q10
+        {
+            if (s.IsEmpty() || s == null)
+            {
+                return;
+            }
+            T value = s.Pop();
+            InsertBottom(s, value);
+        }
+
+        //Space: 
+        //Time: 
+        //Gets: 
+        //Returns: 
+        public static void MoveBottomToTop<T>(Stack<T> s)//Q11
+        {
             // TODO
         }
 
@@ -191,7 +294,46 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static T RemoveBottom<T>(Stack<T> s)//Q8
+        public static int GetMax(Stack<int> s)//Q12
+        {
+            // TODO
+            return 0;
+        }
+
+        //Space: 
+        //Time:
+        //Gets:
+        //Returns:
+        public static int RemoveMax(Stack<int> s)//Q13
+        {
+            // TODO
+            return 0;
+        }
+
+        //Space: 
+        //Time:
+        //Gets:
+        //Returns:
+        public static int RemoveMaxRec(Stack<int> s)//Q13
+        {
+            // TODO
+            return 0;
+        }
+
+        //Space: 
+        //Time:
+        //Gets:
+        //Returns:
+        public static void InsertAtPos<T>(Stack<T> s, T e, int n)//Q14
+        {
+            // TODO
+        }
+
+        //Space: 
+        //Time:
+        //Gets:
+        //Returns:
+        public static T RemoveAtPos<T>(Stack<T> s, int n)//Q15
         {
             // TODO
             return default(T);
@@ -201,7 +343,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static void MoveTopToBottom<T>(Stack<T> s)
+        public static void Reverse<T>(Stack<T> s)//Q16
         {
             // TODO
         }
@@ -210,74 +352,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static void MoveBottomToTop<T>(Stack<T> s)
-        {
-            // TODO
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static int GetMax(Stack<int> s)
-        {
-            // TODO
-            return 0;
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static int RemoveMax(Stack<int> s)
-        {
-            // TODO
-            return 0;
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static int RemoveMaxRec(Stack<int> s)
-        {
-            // TODO
-            return 0;
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static void InsertAtPos<T>(Stack<T> s, T e, int n)
-        {
-            // TODO
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static T RemoveAtPos<T>(Stack<T> s, int n)
-        {
-            // TODO
-            return default(T);
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static void Reverse<T>(Stack<T> s)
-        {
-            // TODO
-        }
-
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
-        public static Stack<int> BuildSorted(Stack<int> s)
+        public static Stack<int> BuildSorted(Stack<int> s)//Q17
         {
             // TODO
             return default(Stack<int>);
@@ -287,7 +362,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static void Sort(Stack<int> s)
+        public static void Sort(Stack<int> s)//Q18
         {
             // TODO
         }
@@ -296,7 +371,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static bool AreEqual<T>(Stack<T> s1, Stack<T> s2)
+        public static bool AreEqual<T>(Stack<T> s1, Stack<T> s2)//Q19
         {
             // TODO
             return false;
@@ -306,7 +381,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static int CountX<T>(Stack<T> s, T x)
+        public static int CountX<T>(Stack<T> s, T x)//Q20
         {
             // TODO
             return 0;
@@ -316,7 +391,7 @@ namespace LinkChain
         //Time:
         //Gets:
         //Returns:
-        public static int RemoveAll<T>(Stack<T> s, T x)
+        public static int RemoveAll<T>(Stack<T> s, T x)//Q20
         {
             // TODO
             return 0;
