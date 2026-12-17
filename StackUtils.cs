@@ -273,40 +273,47 @@ namespace LinkChain
         //Inserts Top value at bottom
         public static void MoveTopToBottom<T>(Stack<T> s)//Q10
         {
-            if (s.IsEmpty() || s == null)
-            {
-                return;
-            }
             T value = s.Pop();
             InsertBottom(s, value);
         }
 
-        //Space: 
-        //Time: 
-        //Gets: 
-        //Returns: 
+        //Space & Time: by RemoveBottom 
+        //Gets: 's' - stack
+        //Moves the node on the bottom to the head
         public static void MoveBottomToTop<T>(Stack<T> s)//Q11
         {
-            // TODO
+            T bottom = RemoveBottom(s);
+            s.Push(bottom);
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) - creates clone
+        //Time: O(n) - goes over all nodes in stack
+        //Gets: 's' - stack
+        //Returns: 'max' - the largest value in the stack
         public static int GetMax(Stack<int> s)//Q12
-        {
-            // TODO
-            return 0;
+        {//assuming not null
+            Stack<int> clone = Clone(s);
+            if (clone.IsEmpty() || clone == null)
+            { return 0; }
+            int max = clone.Pop();
+            while (!clone.IsEmpty() && clone != null)
+            {
+                int current = clone.Pop();
+                if (max < current)
+                {
+                    max = current;
+                }
+            }
+            return max;
         }
 
         //Space: 
         //Time:
-        //Gets:
+        //Gets: 's' - stack
         //Returns:
         public static int RemoveMax(Stack<int> s)//Q13
         {
-            // TODO
+            Stack<int> helper = new Stack<int>();
             return 0;
         }
 
