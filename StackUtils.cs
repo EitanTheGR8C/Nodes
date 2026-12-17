@@ -307,43 +307,119 @@ namespace LinkChain
             return max;
         }
 
-        //Space: 
-        //Time:
+        //Space: O(n) - one helper stack created 
+        //Time: O(n) - two while loops which is 2n which becomes n
         //Gets: 's' - stack
-        //Returns:
+        //Returns: max value 
         public static int RemoveMax(Stack<int> s)//Q13
         {
             Stack<int> helper = new Stack<int>();
-            return 0;
+            if(s.IsEmpty() || s == null)
+                return 0;
+            int max = s.Pop();
+            helper.Push(max);
+            while (!s.IsEmpty() && s != null)
+            {
+                int current = s.Pop();
+                helper.Push(current);
+                if (current > max)
+                {
+                    max = current;
+                }
+            }
+            bool maxRemoved = false;
+            while (!helper.IsEmpty() && helper != null)
+            {   
+                int current = helper.Pop();
+                if (!maxRemoved && max == current)
+                {
+                    maxRemoved = true;
+                    current = helper.Pop();
+                }
+                s.Push(current);
+            }
+            return max;
         }
 
-        //Space: 
+        //Space:
         //Time:
         //Gets:
         //Returns:
-        public static int RemoveMaxRec(Stack<int> s)//Q13
+        public static int RemoveMaxRec(Stack<int> s) //Q13
         {
-            // TODO
-            return 0;
+            if (s == null || s.IsEmpty())
+                return -1;
+
+            int max = FindMaxForRemovalRec(s);
+            RemoveFirstMaxRec(s, max);
+            return max;
         }
 
-        //Space: 
+        private static int FindMaxForRemovalRec(Stack<int> s)
+        {
+            int top = s.Pop();
+            int max = top;
+
+            if (!s.IsEmpty())
+            {
+                int maxBelow = FindMaxForRemovalRec(s);
+                if (maxBelow > max)
+                    max = maxBelow;
+            }
+
+            s.Push(top);
+            return max;
+        }
+
+        private static void RemoveFirstMaxRec(Stack<int> s, int max)
+        {
+            int top = s.Pop();
+            if (top == max)
+                return;
+
+            RemoveFirstMaxRec(s, max);
+            s.Push(top);
+        }
+
+        //Space:
         //Time:
         //Gets:
         //Returns:
-        public static void InsertAtPos<T>(Stack<T> s, T e, int n)//Q14
+        public static void InsertAtPos<T>(Stack<T> s, T e, int n) //Q14
         {
-            // TODO
+            if (s == null || n < 1)
+                return;
+
+            if (n == 1)
+            {
+                s.Push(e);
+                return;
+            }
+
+            if (s.IsEmpty())
+                return;
+
+            T top = s.Pop();
+            InsertAtPos(s, e, n - 1);
+            s.Push(top);
         }
 
-        //Space: 
+        //Space:
         //Time:
         //Gets:
         //Returns:
-        public static T RemoveAtPos<T>(Stack<T> s, int n)//Q15
+        public static T RemoveAtPos<T>(Stack<T> s, int n) //Q15
         {
-            // TODO
-            return default(T);
+            if (s == null || s.IsEmpty() || n < 1)
+                return default(T);
+
+            if (n == 1)
+                return s.Pop();
+
+            T top = s.Pop();
+            T removed = RemoveAtPos(s, n - 1);
+            s.Push(top);
+            return removed;
         }
 
         //Space: 
