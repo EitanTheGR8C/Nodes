@@ -25,15 +25,408 @@ namespace LinkChain
             //TestSimpleList(); //for Simple List (no extra)
             //TestAllSimpleList(); //for Simple List (with extra)
             #endregion old work
-
+            TestAllStack();
 
         }
 
 
+        #region Stack
 
+        static bool CheckStack(string name, bool cond)
+        {
+            if (cond)
+                Console.WriteLine("PASS: " + name);
+            else
+                Console.WriteLine("FAIL: " + name);
+            return cond;
+        }
+
+        static void TestAllStack()
+        {
+            TestCreateStackFromArray();
+            TestSpilledOn();
+            TestClone();
+            TestGetSize();
+            TestGetSizeRec();
+            TestSum();
+            TestSumRec();
+            TestIsExist();
+            TestIsExistRec();
+            TestIsSorted();
+            TestIsSortedRec();
+            TestInsertBottom();
+            TestRemoveBottom();
+            TestMoveTopToBottom();
+            TestMoveBottomToTop();
+            TestGetMax();
+            TestRemoveMax();
+            TestRemoveMaxRec();
+            TestInsertAtPos();
+            TestRemoveAtPos();
+            TestReverse();
+            TestBuildSorted();
+            TestSort();
+            TestAreEqual();
+            TestCountX();
+            TestRemoveAll();
+        }
+        static void TestCreateStackFromArray()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("CreateStackFromArray null", StackUtils.CreateStackFromArray<int>(null) == null);
+            bool c2 = CheckStack("CreateStackFromArray order", s.ToString() == "[3, 2, 1]");
+            bool c3 = CheckStack("CreateStackFromArray empty", StackUtils.CreateStackFromArray(new int[0]).IsEmpty());
+            bool c4 = CheckStack("CreateStackFromArray one item", StackUtils.CreateStackFromArray(new int[] { 7 }).Top() == 7);
+
+            CheckStack("CreateStackFromArray all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestSpilledOn()
+        {
+            Stack<int> from = StackUtils.CreateStackFromArray(new int[] { 1, 2 });
+            Stack<int> to = StackUtils.CreateStackFromArray(new int[] { 3, 4 });
+            Stack<int> to2 = new Stack<int>();
+
+            bool c1 = CheckStack("SpilledOn null", StackUtils.SpilledOn<int>(null, to2) == -1);
+            bool c2 = CheckStack("SpilledOn moves 2", StackUtils.SpilledOn(from, to) == 2);
+            bool c3 = CheckStack("SpilledOn empties from", from.IsEmpty());
+            bool c4 = CheckStack("SpilledOn fills to", to.ToString() == "[2, 1, 4, 3]");
+
+            CheckStack("SpilledOn all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestClone()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> copy = StackUtils.Clone(s);
+
+            bool c1 = CheckStack("Clone null", StackUtils.Clone<int>(null) == null);
+            bool c2 = CheckStack("Clone same content", copy.ToString() == "[3, 2, 1]");
+            bool c3 = CheckStack("Clone keeps original", s.ToString() == "[3, 2, 1]");
+            copy.Pop();
+            bool c4 = CheckStack("Clone is separate", copy.ToString() == "[2, 1]" && s.ToString() == "[3, 2, 1]");
+
+            CheckStack("Clone all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestGetSize()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("GetSize null", StackUtils.GetSize<int>(null) == -1);
+            bool c2 = CheckStack("GetSize 3 items", StackUtils.GetSize(s) == 3);
+            bool c3 = CheckStack("GetSize empty", StackUtils.GetSize(new Stack<int>()) == 0);
+            bool c4 = CheckStack("GetSize keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("GetSize all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestGetSizeRec()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("GetSizeRec null", StackUtils.GetSizeRec<int>(null) == -1);
+            bool c2 = CheckStack("GetSizeRec 3 items", StackUtils.GetSizeRec(s) == 3);
+            bool c3 = CheckStack("GetSizeRec empty", StackUtils.GetSizeRec(new Stack<int>()) == 0);
+            bool c4 = CheckStack("GetSizeRec keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("GetSizeRec all", c1 && c2 && c3 && c4);
+        }
+        static void TestSum()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("Sum null", StackUtils.Sum(null) == -1);
+            bool c2 = CheckStack("Sum 1+2+3", StackUtils.Sum(s) == 6);
+            bool c3 = CheckStack("Sum empty", StackUtils.Sum(new Stack<int>()) == 0);
+            bool c4 = CheckStack("Sum keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("Sum all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestSumRec()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("SumRec null", StackUtils.SumRec(null) == -1);
+            bool c2 = CheckStack("SumRec 1+2+3", StackUtils.SumRec(s) == 6);
+            bool c3 = CheckStack("SumRec empty", StackUtils.SumRec(new Stack<int>()) == 0);
+            bool c4 = CheckStack("SumRec keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("SumRec all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestIsExist()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("IsExist null", StackUtils.IsExist(null, 2) == false);
+            bool c2 = CheckStack("IsExist found", StackUtils.IsExist(s, 2) == true);
+            bool c3 = CheckStack("IsExist missing", StackUtils.IsExist(s, 9) == false);
+            bool c4 = CheckStack("IsExist keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("IsExist all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestIsExistRec()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("IsExistRec null", StackUtils.IsExistRec(null, 2) == false);
+            bool c2 = CheckStack("IsExistRec found", StackUtils.IsExistRec(s, 2) == true);
+            bool c3 = CheckStack("IsExistRec missing", StackUtils.IsExistRec(s, 9) == false);
+            bool c4 = CheckStack("IsExistRec keeps stack", s.ToString() == "[3, 2, 1]");
+
+            CheckStack("IsExistRec all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestIsSorted()
+        {
+            Stack<int> sorted = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> notSorted = StackUtils.CreateStackFromArray(new int[] { 1, 3, 2 });
+
+            bool c1 = CheckStack("IsSorted null", StackUtils.IsSorted(null) == false);
+            bool c2 = CheckStack("IsSorted sorted", StackUtils.IsSorted(sorted) == true);
+            bool c3 = CheckStack("IsSorted not sorted", StackUtils.IsSorted(notSorted) == false);
+            bool c4 = CheckStack("IsSorted keeps stack", sorted.ToString() == "[3, 2, 1]");
+
+            CheckStack("IsSorted all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestIsSortedRec()
+        {
+            Stack<int> sorted = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> notSorted = StackUtils.CreateStackFromArray(new int[] { 1, 3, 2 });
+
+            bool c1 = CheckStack("IsSortedRec null", StackUtils.IsSortedRec(null) == false);
+            bool c2 = CheckStack("IsSortedRec sorted", StackUtils.IsSortedRec(sorted) == true);
+            bool c3 = CheckStack("IsSortedRec not sorted", StackUtils.IsSortedRec(notSorted) == false);
+            bool c4 = CheckStack("IsSortedRec keeps stack", sorted.ToString() == "[3, 2, 1]");
+
+            CheckStack("IsSortedRec all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestInsertBottom()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> e = new Stack<int>();
+            StackUtils.InsertBottom<int>(null, 9);
+
+            bool c1 = CheckStack("InsertBottom null no crash", true);
+            StackUtils.InsertBottom(s, 0);
+            bool c2 = CheckStack("InsertBottom adds at bottom", s.ToString() == "[3, 2, 1, 0]");
+            StackUtils.InsertBottom(e, 5);
+            bool c3 = CheckStack("InsertBottom empty", e.ToString() == "[5]");
+            bool c4 = CheckStack("InsertBottom keeps top", s.Top() == 3);
+
+            CheckStack("InsertBottom all", c1 && c2 && c3 && c4);
+        }
+        static void TestRemoveBottom()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> single = StackUtils.CreateStackFromArray(new int[] { 9 });
+
+            bool c1 = CheckStack("RemoveBottom null", StackUtils.RemoveBottom<int>(null) == 0);
+            bool c2 = CheckStack("RemoveBottom returns bottom", StackUtils.RemoveBottom(s) == 1);
+            bool c3 = CheckStack("RemoveBottom removes it", s.ToString() == "[3, 2]");
+            bool c4 = CheckStack("RemoveBottom one item", StackUtils.RemoveBottom(single) == 9 && single.IsEmpty());
+
+            CheckStack("RemoveBottom all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestMoveTopToBottom()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> one = StackUtils.CreateStackFromArray(new int[] { 9 });
+            StackUtils.MoveTopToBottom<int>(null);
+
+            bool c1 = CheckStack("MoveTopToBottom null no crash", true);
+            StackUtils.MoveTopToBottom(s);
+            bool c2 = CheckStack("MoveTopToBottom moves top", s.ToString() == "[2, 1, 3]");
+            StackUtils.MoveTopToBottom(one);
+            bool c3 = CheckStack("MoveTopToBottom one item", one.ToString() == "[9]");
+            bool c4 = CheckStack("MoveTopToBottom new top", s.Top() == 2);
+
+            CheckStack("MoveTopToBottom all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestMoveBottomToTop()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> one = StackUtils.CreateStackFromArray(new int[] { 9 });
+            StackUtils.MoveBottomToTop<int>(null);
+
+            bool c1 = CheckStack("MoveBottomToTop null no crash", true);
+            StackUtils.MoveBottomToTop(s);
+            bool c2 = CheckStack("MoveBottomToTop moves bottom", s.ToString() == "[1, 3, 2]");
+            StackUtils.MoveBottomToTop(one);
+            bool c3 = CheckStack("MoveBottomToTop one item", one.ToString() == "[9]");
+            bool c4 = CheckStack("MoveBottomToTop new top", s.Top() == 1);
+
+            CheckStack("MoveBottomToTop all", c1 && c2 && c3 && c4);
+        }
+        static void TestGetMax()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 5, 3 });
+            Stack<int> neg = StackUtils.CreateStackFromArray(new int[] { -5, -2, -9 });
+
+            bool c1 = CheckStack("GetMax null", StackUtils.GetMax(null) == -1);
+            bool c2 = CheckStack("GetMax finds 5", StackUtils.GetMax(s) == 5);
+            bool c3 = CheckStack("GetMax negatives", StackUtils.GetMax(neg) == -2);
+            bool c4 = CheckStack("GetMax keeps stack", s.ToString() == "[3, 5, 1]");
+
+            CheckStack("GetMax all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestRemoveMax()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 5, 3 });
+            Stack<int> s2 = StackUtils.CreateStackFromArray(new int[] { 1, 4, 2, 3 });
+
+            bool c1 = CheckStack("RemoveMax null", StackUtils.RemoveMax(null) == -1);
+            bool c2 = CheckStack("RemoveMax returns 5", StackUtils.RemoveMax(s) == 5);
+            bool c3 = CheckStack("RemoveMax removes it", s.ToString() == "[3, 1]");
+            StackUtils.RemoveMax(s2);
+            bool c4 = CheckStack("RemoveMax keeps order", s2.ToString() == "[3, 2, 1]");
+
+            CheckStack("RemoveMax all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestRemoveMaxRec()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 5, 3 });
+            Stack<int> s2 = StackUtils.CreateStackFromArray(new int[] { 1, 4, 2, 3 });
+
+            bool c1 = CheckStack("RemoveMaxRec null", StackUtils.RemoveMaxRec(null) == -1);
+            bool c2 = CheckStack("RemoveMaxRec returns 5", StackUtils.RemoveMaxRec(s) == 5);
+            bool c3 = CheckStack("RemoveMaxRec removes it", s.ToString() == "[3, 1]");
+            StackUtils.RemoveMaxRec(s2);
+            bool c4 = CheckStack("RemoveMaxRec keeps order", s2.ToString() == "[3, 2, 1]");
+
+            Check("RemoveMaxRec all", c1 && c2 && c3 && c4);
+        }
+        static void TestInsertAtPos()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> s2 = StackUtils.CreateStackFromArray(new int[] { 1, 2 });
+            StackUtils.InsertAtPos<int>(null, 9, 1);
+
+            bool c1 = CheckStack("InsertAtPos null no crash", true);
+            StackUtils.InsertAtPos(s, 9, 2);
+            bool c2 = CheckStack("InsertAtPos pos 2", s.ToString() == "[3, 9, 2, 1]");
+            StackUtils.InsertAtPos(s, 8, 99);
+            bool c3 = CheckStack("InsertAtPos out of range", s.ToString() == "[3, 9, 2, 1]");
+            StackUtils.InsertAtPos(s2, 7, 1);
+            bool c4 = CheckStack("InsertAtPos pos 1 is top", s2.ToString() == "[7, 2, 1]");
+
+            CheckStack("InsertAtPos all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestRemoveAtPos()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckStack("RemoveAtPos null", StackUtils.RemoveAtPos<int>(null, 1) == 0);
+            bool c2 = CheckStack("RemoveAtPos pos 2", StackUtils.RemoveAtPos(s, 2) == 2);
+            bool c3 = CheckStack("RemoveAtPos removes it", s.ToString() == "[3, 1]");
+            bool c4 = CheckStack("RemoveAtPos out of range", StackUtils.RemoveAtPos(s, 99) == 0 && s.ToString() == "[3, 1]");
+
+            CheckStack("RemoveAtPos all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestReverse()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> e = new Stack<int>();
+            Stack<int> two = StackUtils.CreateStackFromArray(new int[] { 1, 2 });
+            StackUtils.Reverse<int>(null);
+
+            bool c1 = CheckStack("Reverse null no crash", true);
+            StackUtils.Reverse(s);
+            bool c2 = CheckStack("Reverse 3 items", s.ToString() == "[1, 2, 3]");
+            StackUtils.Reverse(e);
+            bool c3 = CheckStack("Reverse empty", e.IsEmpty());
+            StackUtils.Reverse(two);
+            bool c4 = CheckStack("Reverse 2 items", two.ToString() == "[1, 2]");
+
+            CheckStack("Reverse all", c1 && c2 && c3 && c4);
+        }
+        static void TestBuildSorted()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 2, 3, 1 });
+            Stack<int> res = StackUtils.BuildSorted(s);
+
+            bool c1 = CheckStack("BuildSorted null", StackUtils.BuildSorted(null) == null);
+            bool c2 = CheckStack("BuildSorted max on top", res.ToString() == "[3, 2, 1]");
+            bool c3 = CheckStack("BuildSorted keeps original", s.ToString() == "[1, 3, 2]");
+            bool c4 = CheckStack("BuildSorted sorted input", StackUtils.BuildSorted(StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 })).ToString() == "[3, 2, 1]");
+
+            CheckStack("BuildSorted all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestSort()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 2, 3, 1 });
+            Stack<int> e = new Stack<int>();
+            Stack<int> s2 = StackUtils.CreateStackFromArray(new int[] { 3, 2, 1 });
+            StackUtils.Sort(null);
+
+            bool c1 = CheckStack("Sort null no crash", true);
+            StackUtils.Sort(s);
+            bool c2 = CheckStack("Sort min on top", s.ToString() == "[1, 2, 3]");
+            StackUtils.Sort(e);
+            bool c3 = CheckStack("Sort empty", e.IsEmpty());
+            StackUtils.Sort(s2);
+            bool c4 = CheckStack("Sort sorted input", s2.ToString() == "[1, 2, 3]");
+
+            CheckStack("Sort all", c1 && c2 && c3 && c4);
+        }
+        static void TestAreEqual()
+        {
+            Stack<int> a = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> b = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> c = StackUtils.CreateStackFromArray(new int[] { 1, 3 });
+
+            bool c1 = CheckStack("AreEqual null", StackUtils.AreEqual<int>(null, null) == false);
+            bool c2 = CheckStack("AreEqual equal", StackUtils.AreEqual(a, b) == true);
+            bool c3 = CheckStack("AreEqual different", StackUtils.AreEqual(a, c) == false);
+            bool c4 = CheckStack("AreEqual keeps both", a.ToString() == "[3, 2, 1]" && b.ToString() == "[3, 2, 1]");
+
+            CheckStack("AreEqual all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestCountX()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 3, 2, 1, 2 });
+
+            bool c1 = CheckStack("CountX null", StackUtils.CountX<int>(null, 2) == -1);
+            bool c2 = CheckStack("CountX two times", StackUtils.CountX(s, 2) == 2);
+            bool c3 = CheckStack("CountX missing", StackUtils.CountX(s, 9) == 0);
+            bool c4 = CheckStack("CountX keeps stack", s.ToString() == "[2, 1, 2, 3]");
+
+            CheckStack("CountX all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestRemoveAll()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 3, 2, 1, 2 });
+
+            bool c1 = CheckStack("RemoveAll null", StackUtils.RemoveAll<int>(null, 2) == -1);
+            bool c2 = CheckStack("RemoveAll removes 2", StackUtils.RemoveAll(s, 2) == 2);
+            bool c3 = CheckStack("RemoveAll result", s.ToString() == "[1, 3]");
+            bool c4 = CheckStack("RemoveAll missing", StackUtils.RemoveAll(s, 9) == 0 && s.ToString() == "[1, 3]");
+
+            CheckStack("RemoveAll all", c1 && c2 && c3 && c4);
+        }
+        #endregion Stack
 
 
         #region old checks
+
+        //Stack
+
+        //Stack
 
         //Simple List
         #region Simple List
@@ -681,7 +1074,6 @@ namespace LinkChain
         }
         #endregion Mrtn
         //Marathon
-
 
         // --- Cards ---
         #region Cards
