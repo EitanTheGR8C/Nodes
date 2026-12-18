@@ -428,7 +428,15 @@ namespace LinkChain
         //Returns:
         public static void Reverse<T>(Stack<T> s)//Q16
         {
-            // TODO
+            if (s == null || s.IsEmpty())
+                return;
+            Stack<T> flip = new Stack<T>();
+            while (!s.IsEmpty())
+            {
+                T value = s.Pop();
+                flip.Push(value);
+            }
+            s = flip;
         }
 
         //Space: 
@@ -437,8 +445,20 @@ namespace LinkChain
         //Returns:
         public static Stack<int> BuildSorted(Stack<int> s)//Q17
         {
-            // TODO
-            return default(Stack<int>);
+            if (s == null || s.IsEmpty())
+            {
+                return s;
+            }
+            Stack<int> clone = Clone(s);
+            Stack<int> sorted = new Stack<int>();
+            while (!clone.IsEmpty() && clone!= null)
+            {
+                int max = RemoveMax(clone);
+                sorted.Push(max);
+            }
+            Reverse(sorted);
+
+            return sorted;
         }
 
         //Space: 
@@ -447,7 +467,7 @@ namespace LinkChain
         //Returns:
         public static void Sort(Stack<int> s)//Q18
         {
-            // TODO
+            s = BuildSorted(s);
         }
 
         //Space: 
@@ -456,28 +476,93 @@ namespace LinkChain
         //Returns:
         public static bool AreEqual<T>(Stack<T> s1, Stack<T> s2)//Q19
         {
-            // TODO
-            return false;
+            if ((s1.IsEmpty() && s2.IsEmpty()) || (s1 == null && s2 == null))
+                return true;
+            if( s1.IsEmpty() || s2.IsEmpty() || s1 == null || s2 == null )
+                return false;
+            Stack<T> clone1 = Clone(s1);
+            Stack<T> clone2 = Clone(s2);
+            while (!clone1.IsEmpty() && !clone2.IsEmpty())
+            {
+                T value1 = clone1.Pop();
+                T value2 = clone2.Pop();
+                if (!value1.Equals(value2))
+                {
+                    return false;
+                }
+            }
+            if ((clone1.IsEmpty() && !clone2.IsEmpty()) || (!clone1.IsEmpty() && clone2.IsEmpty()))
+            {
+                return false;
+            }
+            return true;
         }
 
         //Space: 
         //Time:
         //Gets:
         //Returns:
-        public static int CountX<T>(Stack<T> s, T x)//Q20
+        public static int CountX<T>(Stack<T> s, T x) //Q20
         {
-            // TODO
-            return 0;
+            if (s == null)
+            {
+                return -1;
+            }
+
+            Stack<T> helper = new Stack<T>();
+            int count = 0;
+
+            while (!s.IsEmpty())
+            {
+                T top = s.Pop();
+                if (object.Equals(top, x))
+                {
+                    count++;
+                }
+                helper.Push(top);
+            }
+
+            while (!helper.IsEmpty())
+            {
+                s.Push(helper.Pop());
+            }
+
+            return count;
         }
 
         //Space: 
         //Time:
         //Gets:
         //Returns:
-        public static int RemoveAll<T>(Stack<T> s, T x)//Q20
+        public static int RemoveAll<T>(Stack<T> s, T x) //Q20
         {
-            // TODO
-            return 0;
+            if (s == null)
+            {
+                return -1;
+            }
+
+            Stack<T> helper = new Stack<T>();
+            int count = 0;
+
+            while (!s.IsEmpty())
+            {
+                T top = s.Pop();
+                if (object.Equals(top, x))
+                {
+                    count++;
+                }
+                else
+                {
+                    helper.Push(top);
+                }
+            }
+
+            while (!helper.IsEmpty())
+            {
+                s.Push(helper.Pop());
+            }
+
+            return count;
         }
     }
 }
