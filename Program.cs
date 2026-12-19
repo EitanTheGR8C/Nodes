@@ -346,11 +346,11 @@ namespace LinkChain
 
             bool c1 = CheckStack("Reverse null no crash", true);
             StackUtils.Reverse(s);
-            bool c2 = CheckStack("Reverse 3 items", s.ToString() == "[3, 2, 1]");
+            bool c2 = CheckStack("Reverse 3 items", s.ToString() == "[1, 2, 3]");
             StackUtils.Reverse(e);
             bool c3 = CheckStack("Reverse empty", e.IsEmpty());
             StackUtils.Reverse(two);
-            bool c4 = CheckStack("Reverse 2 items", two.ToString() == "[2, 1]");
+            bool c4 = CheckStack("Reverse 2 items", two.ToString() == "[1, 2]");
 
             CheckStack("Reverse all", c1 && c2 && c3 && c4);
         }

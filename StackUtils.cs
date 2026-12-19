@@ -468,19 +468,21 @@ namespace LinkChain
             return removed;
         }
 
-        //Space: O(n) for two helper stacks.
-        //Time: O(n) - moves the items through both helpers and back into s.
+        //Space: O(n) for the two helper stacks.
+        //Time: O(n) - moves each item three times.
         //Gets: s - a stack of T.
         //Returns: Nothing. Reverses s in place. Does nothing if s is null or empty.
-        public static void Reverse<T>(Stack<T> s)//Q16
+        public static void Reverse<T>(Stack<T> s) //Q16
         {
             if (s == null || s.IsEmpty())
                 return;
-            int size = GetSize(s);
-            for (int i = 0; i < size; i++)
-            {
-                MoveBottomToTop(s);
-            }
+
+            Stack<T> first = new Stack<T>();
+            Stack<T> second = new Stack<T>();
+
+            SpilledOn(s, first);
+            SpilledOn(first, second);
+            SpilledOn(second, s);
         }
 
         //Space: O(n) extra for the copy and helpers, plus O(n) for the returned stack.
@@ -505,13 +507,22 @@ namespace LinkChain
             return sorted;
         }
 
-        //Space: O(n) for the sorted copy and helpers.
-        //Time: O(n^2) - calls BuildSorted and transfers the values back into s.
+        //Space: O(n) for the sorted copy and helper stacks.
+        //Time: O(n^2) - BuildSorted repeatedly finds and removes the maximum.
         //Gets: s - a stack of integers.
-        //Returns: Nothing. Sorts s in place with the smallest value on top. Does nothing if s is null or empty.
-        public static void Sort(Stack<int> s)//Q18
+        //Returns: Nothing. Sorts s in place with the smallest value on top.
+        //Does nothing if s is null or empty.
+        public static void Sort(Stack<int> s) //Q18
         {
-            s = BuildSorted(s);
+            if (s == null || s.IsEmpty())
+                return;
+
+            Stack<int> sorted = BuildSorted(s);
+
+            while (!s.IsEmpty())
+            { s.Pop(); }
+
+            SpilledOn(sorted, s);
         }
 
         //Space: O(n + m) worst case for the copies, where n and m are the stack sizes.
