@@ -12,10 +12,10 @@ namespace LinkChain
     internal class StackUtils
     {
 
-        //Space: O(n) - creates a new node for each value
-        //Time: O(n) - goes over all values once (one for loop)
-        //Gets: array
-        //Returns: Stack of nodes 
+        //Space: O(1) extra; the returned stack uses O(n) space.
+        //Time: O(n) - pushes each array item once.
+        //Gets: arr - an array of T.
+        //Returns: A new stack with arr[0] at the bottom if nonempty, an empty stack for an empty array, or null for a null array.
         public static Stack<T> CreateStackFromArray<T>(T[] arr)//Q1
         {
             if (arr == null)
@@ -28,10 +28,10 @@ namespace LinkChain
             return stack;
         }
 
-        //Space: O(1) - no new nodes
-        //Time: O(n) - goes over all nodes in 'from' stack and 
-        //Gets: two stacks
-        //Returns: cnt = count of nodes that are moved over from 'from' to 'to' 
+        //Space: O(1) extra, not counting the new nodes added to to.
+        //Time: O(n) - pops and pushes each of the n items originally in from.
+        //Gets: from and to - two distinct stacks of T.
+        //Returns: The number moved (0 if from is null or empty), or -1 if to is null. Empties from and adds its values to the top of to in reverse order.
         public static int SpilledOn<T>(Stack<T> from, Stack<T> to)//Q2
         {
             if (to == null)
@@ -45,9 +45,10 @@ namespace LinkChain
             return cnt;
         }
 
-        //Space: O(n) - cteates new full stack
-        //Time: O(n) - goes over all nodes in 's' stack. two while loops which make it 2n but 2n becomes n.
-        //Gets: 's' stack - needs to clone
+        //Space: O(n) for the helper, plus O(n) for the returned stack.
+        //Time: O(n) - moves items to a helper, then restores them and builds the copy.
+        //Gets: s - a stack of T.
+        //Returns: A separate stack with the same values in the same order. Leaves s unchanged.
         //Returns: 'clone' - cloned stack
         public static Stack<T> Clone<T>(Stack<T> s)//Q3
         {
@@ -68,10 +69,10 @@ namespace LinkChain
             return clone;
         }
 
-        //Space: O(n) - creates a clone
-        //Time: O(n) - one while loop
-        //Gets: 's' - stack 
-        //Returns: size - size in the stack
+        //Space: O(n) for the copy and its helper.
+        //Time: O(n) - clones the stack and counts the items in the copy.
+        //Gets: s - a stack of T.
+        //Returns: The number of items (0 if empty). Leaves s unchanged.
         public static int GetSize<T>(Stack<T> s)//Q4
         {
             if (s == null)
@@ -86,10 +87,10 @@ namespace LinkChain
             return size;
         }
 
-        //Space:
-        //Time: O(n) - goes over all nodes in stack
-        //Gets: 's' - stack 
-        //Returns: size - size in the stack
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - pops, counts and restores each item.
+        //Gets: s - a stack of T.
+        //Returns: The number of items (0 if empty). Leaves s unchanged.
         public static int GetSizeRec<T>(Stack<T> s)//Q4
         { if (s == null)
                 return -1;
@@ -103,10 +104,10 @@ namespace LinkChain
             return size;
         }
 
-        //Space: O(n) - creates clone
-        //Time: O(n) - one while loop
-        //Gets: 's' - int stack
-        //Returns: 'sum' - the sum of values of all the nodes in the stack
+        //Space: O(n) for the copy and its helper.
+        //Time: O(n) - clones the stack and adds the values in the copy.
+        //Gets: s - a stack of integers.
+        //Returns: The sum (0 if empty). Leaves s unchanged.
         public static int Sum(Stack<int> s)//Q5
         {
             if (s == null)
@@ -120,10 +121,10 @@ namespace LinkChain
             return sum;
         }
 
-        //Space:
-        //Time: O(n) - goes over all nodes in stack
-        //Gets: 's' - stack
-        //Returns: sum - tge sum of he values
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - pops, adds and restores each value.
+        //Gets: s - a stack of integers.
+        //Returns: The sum (0 if empty). Leaves s unchanged.
         public static int SumRec(Stack<int> s)//Q5
         {
             if (s == null)
@@ -136,10 +137,10 @@ namespace LinkChain
             return sum;
         }
 
-        //Space: O(n) - creates clone  stack
-        //Time: O(n) - worst case goes through all nods in the stack
-        //Gets: 's' - stack. 'val' - value checking for
-        //Returns: 'true' if 'val' in 's' and false otherwises
+        //Space: O(n) for the copy and its helper.
+        //Time: O(n) - clones the whole stack before searching the copy.
+        //Gets: s - a stack of integers, val - the value to find.
+        //Returns: true if val appears in s, otherwise false. Leaves s unchanged.
         public static bool IsExist(Stack<int> s, int val)//Q6
         {
             if (s == null)
@@ -156,10 +157,10 @@ namespace LinkChain
             return false;
         }
 
-        //Space:
-        //Time: O(n) - wrost case goes over all nodes in the stack
-        //Gets: 's' - stack, 'val' - value checking for
-        //Returns: 'true' if 'val' in 's' and faks otherwis
+        //Space: O(n) worst case for the recursive calls.
+        //Time: O(n) worst case - searches and restores the items it pops.
+        //Gets: s - a stack of integers, val - the value to find.
+        //Returns: true if val appears in s, otherwise false. Leaves s unchanged.
         public static bool IsExistRec(Stack<int> s, int val)//Q6
         {
             if (s == null || s.IsEmpty())
@@ -176,10 +177,10 @@ namespace LinkChain
             return isExist;
         }
 
-        //Space: O(n) - cteates clone
-        //Time: O(n) - goes over all nodes in stack
-        //Gets: 's' - stack
-        //Returns: if sorted tahn true, otherwise false
+        //Space: O(n) for the copy and its helper.
+        //Time: O(n) - clones the stack, then compares adjacent values.
+        //Gets: s - a stack of integers.
+        //Returns: true if the values never increase from top to bottom, otherwise false. Empty and one-item stacks are sorted. Leaves s unchanged.
         public static bool IsSorted(Stack<int> s)//Q7
         {
             if (s == null)
@@ -202,10 +203,10 @@ namespace LinkChain
             return true;
         }
 
-        //Space:
-        //Time: O(n) - goes over all nodes in stack in wrost case
-        //Gets: 's' - stack
-        //Returns: if sorted true and otherwise false
+        //Space: O(n) worst case for the recursive calls.
+        //Time: O(n) worst case - compares adjacent values and restores popped items.
+        //Gets: s - a stack of integers.
+        //Returns: true if the values never increase from top to bottom, otherwise false. Empty and one-item stacks are sorted. Leaves s unchanged.
         public static bool IsSortedRec(Stack<int> s)//Q7
         {
             if (s == null)
@@ -231,10 +232,10 @@ namespace LinkChain
             return ret;
         }
 
-        //Space: O(n) - creates clone
-        //Time: O(n) - goes over full stack twice which means 2n becomes n
-        //Gets: 's' - stack, 'e' - value to insert
-        //Inserts 'e' at the bottom of s and keeps the other items in order.
+        //Space: O(n) for the helper stack.
+        //Time: O(n) - moves the original items to a helper and back.
+        //Gets: s - a stack of T, e - the value to insert.
+        //Returns: Nothing. Inserts e at the bottom and keeps the other items in order.
         public static void InsertBottom<T>(Stack<T> s, T e)//Q8
         {
             if (s == null)
@@ -255,10 +256,10 @@ namespace LinkChain
             }
         }
 
-        //Space:
-        //Time: O(n)
-        //Gets: 's' - stack, 'e' - value to insert
-        //Inserts 'e' at the bottom of s and keeps the other items in order.
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - pops down to the bottom, inserts e and restores the popped items.
+        //Gets: s - a stack of T, e - the value to insert.
+        //Returns: Nothing. Inserts e at the bottom and keeps the other items in order.
         public static void InsertBottomRec<T>(Stack<T> s, T e)//Q8
         {
             if (s == null || e == null)
@@ -274,10 +275,10 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space:
-        //Time: O(n)
-        //Gets: s - a non-empty stack
-        //Returns: the bottom item, after removing it from s
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - pops down to the bottom, then restores the other items.
+        //Gets: s - a nonempty stack of T.
+        //Returns: The bottom value after removing it. The remaining items stay in order.
         public static T RemoveBottom<T>(Stack<T> s)//Q9
         {//used as rec
             if (s == null)
@@ -293,9 +294,10 @@ namespace LinkChain
             return bottom;
         }
 
-        //Space & Time: by InsertBottom
-        //Gets: 's' - stack
-        //Inserts Top value at bottom
+        //Space: O(n) for the helper used by InsertBottom.
+        //Time: O(n) - pops the top value and calls InsertBottom.
+        //Gets: s - a nonempty stack of T.
+        //Returns: Nothing. Moves the top value to the bottom and keeps the rest in order.
         public static void MoveTopToBottom<T>(Stack<T> s)//Q10
         {
             if (s == null)
@@ -304,9 +306,10 @@ namespace LinkChain
             InsertBottom(s, value);
         }
 
-        //Space & Time: by RemoveBottom 
-        //Gets: 's' - stack
-        //Moves the node on the bottom to the head
+        //Space: O(n) for the recursive calls inside RemoveBottom.
+        //Time: O(n) - removes the bottom value and pushes it onto the top.
+        //Gets: s - a nonempty stack of T.
+        //Returns: Nothing. Moves the bottom value to the top and keeps the rest in order.
         public static void MoveBottomToTop<T>(Stack<T> s)//Q11
         {
             if (s == null)
@@ -315,10 +318,10 @@ namespace LinkChain
             s.Push(bottom);
         }
 
-        //Space: O(n) - creates clone
-        //Time: O(n) - goes over all nodes in stack
-        //Gets: 's' - stack
-        //Returns: 'max' - the largest value in the stack
+        //Space: O(n) for the copy and its helper.
+        //Time: O(n) - clones the stack and scans the copy for the maximum.
+        //Gets: s - a nonempty stack of integers.
+        //Returns: The largest value in s. Leaves s unchanged.
         public static int GetMax(Stack<int> s)//Q12
         {//assuming not empty
             if (s == null)
@@ -337,10 +340,10 @@ namespace LinkChain
             return max;
         }
 
-        //Space: O(n) - one helper stack created 
-        //Time: O(n) - two while loops which is 2n which becomes n
-        //Gets: 's' - stack
-        //Returns: max value 
+        //Space: O(n) for the helper stack.
+        //Time: O(n) - finds the maximum, then restores all but one occurrence.
+        //Gets: s - a nonempty stack of integers.
+        //Returns: The maximum after removing one occurrence. The remaining items stay in order.
         public static int RemoveMax(Stack<int> s)//Q13
         {
             if (s == null)
@@ -376,10 +379,10 @@ namespace LinkChain
             return max;
         }
 
-        //Space:
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - finds the maximum, then removes the first occurrence from the top.
+        //Gets: s - a stack of integers.
+        //Returns: The maximum after removing one occurrence, or -1 if s is null or empty. The remaining items stay in order.
         public static int RemoveMaxRec(Stack<int> s) //Q13
         {
             if (s == null || s.IsEmpty())
@@ -390,6 +393,10 @@ namespace LinkChain
             return max;
         }
 
+        //Space: O(n) for the recursive calls.
+        //Time: O(n) - checks every value and restores it on the way back.
+        //Gets: s - a nonempty stack of integers.
+        //Returns: The largest value in s. Leaves s unchanged.
         private static int FindMaxForRemovalRec(Stack<int> s)
         {
             int top = s.Pop();
@@ -406,6 +413,10 @@ namespace LinkChain
             return max;
         }
 
+        //Space: O(k) for the recursive calls, where k is the match's position from the top.
+        //Time: O(k) - pops until the first match and restores the values above it.
+        //Gets: s - a stack of integers, max - a value known to be in s.
+        //Returns: Nothing. Removes the first occurrence of max from the top. The remaining items stay in order.
         private static void RemoveFirstMaxRec(Stack<int> s, int max)
         {
             int top = s.Pop();
@@ -416,10 +427,10 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space:
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(size) worst case for the recursive calls, where size is the original stack size.
+        //Time: O(size) worst case - goes as far as position n or the end, then restores popped items.
+        //Gets: s - a stack of T, e - the value to insert, n - a position from the top (1 to size + 1).
+        //Returns: Nothing. Inserts e at position n. Leaves s unchanged if s is null or n is out of range.
         public static void InsertAtPos<T>(Stack<T> s, T e, int n) //Q14
         {
             if (s == null || n < 1)
@@ -439,10 +450,10 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space:
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(size) worst case for the recursive calls, where size is the original stack size.
+        //Time: O(size) worst case - goes as far as position n or the end, then restores the other items.
+        //Gets: s - a stack of T, n - a position from the top (1 to size).
+        //Returns: The removed value, or default(T) with no change if s is null or n is out of range.
         public static T RemoveAtPos<T>(Stack<T> s, int n) //Q15
         {
             if (s == null || s.IsEmpty() || n < 1)
@@ -457,10 +468,10 @@ namespace LinkChain
             return removed;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) for two helper stacks.
+        //Time: O(n) - moves the items through both helpers and back into s.
+        //Gets: s - a stack of T.
+        //Returns: Nothing. Reverses s in place. Does nothing if s is null or empty.
         public static void Reverse<T>(Stack<T> s)//Q16
         {
             if (s == null || s.IsEmpty())
@@ -472,10 +483,10 @@ namespace LinkChain
             }
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) extra for the copy and helpers, plus O(n) for the returned stack.
+        //Time: O(n^2) - repeatedly removes the maximum from a shrinking copy, then reverses the result.
+        //Gets: s - a stack of integers.
+        //Returns: A new stack with the largest value on top, a new empty stack for empty input, or null for null input. Leaves s unchanged.
         public static Stack<int> BuildSorted(Stack<int> s)//Q17
         {
             if (s == null || s.IsEmpty())
@@ -494,19 +505,19 @@ namespace LinkChain
             return sorted;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) for the sorted copy and helpers.
+        //Time: O(n^2) - calls BuildSorted and transfers the values back into s.
+        //Gets: s - a stack of integers.
+        //Returns: Nothing. Sorts s in place with the smallest value on top. Does nothing if s is null or empty.
         public static void Sort(Stack<int> s)//Q18
         {
             s = BuildSorted(s);
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n + m) worst case for the copies, where n and m are the stack sizes.
+        //Time: O(n + m) worst case - clones both stacks and compares their values in order.
+        //Gets: s1 and s2 - two stacks of T.
+        //Returns: true if both stacks have the same values in the same order, otherwise false. Returns false if either stack is null, as in the test. Leaves both unchanged.
         public static bool AreEqual<T>(Stack<T> s1, Stack<T> s2)//Q19
         {
             if(s1 == null || s2 == null)
@@ -533,10 +544,10 @@ namespace LinkChain
             return true;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) for the helper stack.
+        //Time: O(n) - checks every item, then puts them all back.
+        //Gets: s - a stack of T, x - the value to count.
+        //Returns: The number of times x appears (0 if empty or no match, -1 if s is null). Leaves s unchanged.
         public static int CountX<T>(Stack<T> s, T x) //Q20
         {
             if (s == null)
@@ -565,10 +576,10 @@ namespace LinkChain
             return count;
         }
 
-        //Space: 
-        //Time:
-        //Gets:
-        //Returns:
+        //Space: O(n) worst case for the helper that holds the items that don't match x.
+        //Time: O(n) - checks every item, then puts the nonmatching items back.
+        //Gets: s - a stack of T, x - the value to remove.
+        //Returns: The number of items removed (0 if empty or no match, -1 if s is null). The remaining items stay in order.
         public static int RemoveAll<T>(Stack<T> s, T x) //Q20
         {
             if (s == null)
