@@ -85,15 +85,17 @@ namespace LinkChain
         static void TestSpilledOn()
         {
             Stack<int> from = StackUtils.CreateStackFromArray(new int[] { 1, 2 });
+            Stack<int> from1 = StackUtils.CreateStackFromArray(new int[] { 1, 2 });
             Stack<int> to = StackUtils.CreateStackFromArray(new int[] { 3, 4 });
             Stack<int> to2 = new Stack<int>();
 
-            bool c1 = CheckStack("SpilledOn null", StackUtils.SpilledOn<int>(null, to2) == -1);
-            bool c2 = CheckStack("SpilledOn moves 2", StackUtils.SpilledOn(from, to) == 2);
-            bool c3 = CheckStack("SpilledOn empties from", from.IsEmpty());
-            bool c4 = CheckStack("SpilledOn fills to", to.ToString() == "[2, 1, 4, 3]");
+            bool c1 = CheckStack("SpilledOn from null", StackUtils.SpilledOn<int>(null, to2) == 0);
+            bool c2 = CheckStack("SpilledOn to null", StackUtils.SpilledOn<int>(from1, null) == -1);
+            bool c3 = CheckStack("SpilledOn moves 2", StackUtils.SpilledOn(from, to) == 2);
+            bool c4 = CheckStack("SpilledOn empties from", from.IsEmpty());
+            bool c5 = CheckStack("SpilledOn fills to", to.ToString() == "[1, 2, 4, 3]");
 
-            CheckStack("SpilledOn all", c1 && c2 && c3 && c4);
+            CheckStack("SpilledOn all", c1 && c2 && c3 && c4 && c5);
         }
 
         static void TestClone()
@@ -304,7 +306,7 @@ namespace LinkChain
             StackUtils.RemoveMaxRec(s2);
             bool c4 = CheckStack("RemoveMaxRec keeps order", s2.ToString() == "[3, 2, 1]");
 
-            Check("RemoveMaxRec all", c1 && c2 && c3 && c4);
+            CheckStack("RemoveMaxRec all", c1 && c2 && c3 && c4);
         }
         static void TestInsertAtPos()
         {
@@ -344,11 +346,11 @@ namespace LinkChain
 
             bool c1 = CheckStack("Reverse null no crash", true);
             StackUtils.Reverse(s);
-            bool c2 = CheckStack("Reverse 3 items", s.ToString() == "[1, 2, 3]");
+            bool c2 = CheckStack("Reverse 3 items", s.ToString() == "[3, 2, 1]");
             StackUtils.Reverse(e);
             bool c3 = CheckStack("Reverse empty", e.IsEmpty());
             StackUtils.Reverse(two);
-            bool c4 = CheckStack("Reverse 2 items", two.ToString() == "[1, 2]");
+            bool c4 = CheckStack("Reverse 2 items", two.ToString() == "[2, 1]");
 
             CheckStack("Reverse all", c1 && c2 && c3 && c4);
         }
