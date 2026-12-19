@@ -1,29 +1,32 @@
 # LinkChain
 
-A C# console project about **linked lists**. It is built around a generic `Node<T>` class and includes a library of list algorithms (iterative and recursive), a set of loop-free recursive exercises with a test suite, circular lists, chains with cycles (tortoise and hare), a copy constructor, a generic `SimpleList<T>` class, polynomial operations, and a few "real-world" exercises (marathon runners, cards, perfumes) that use linked lists as their data structure.
+A C# console project for practicing linked data structures. The generic `Node<T>` class is the base for linked-list exercises, `SimpleList<T>`, `Stack<T>` and `Queue<T>`. The project also includes circular lists, cycle detection, polynomial operations and exercises on marathon runners, cards and perfumes.
 
 ## Project Structure
 
 ```
-LinkChain/
-├── Node.cs          # Generic Node<T> class + copy constructor
-├── SimpleList.cs    # Generic list built on Node<T> (saved position + tail)
-├── NodeUtils.cs     # List algorithms (build, print, sum, sort, merge, reverse...)
-├── NodeUtilsRecursive.cs # Recursive list exercises (no loops)
+Nodes/
+├── Node.cs                    # Generic Node<T> class + copy constructor
+├── SimpleList.cs              # Generic linked list with a saved position
+├── Stack.cs                   # Generic linked stack (LIFO)
+├── StackUtils.cs              # Chapter 1 stack exercises
+├── Queue.cs                   # Generic linked queue (FIFO)
+├── NodeUtils.cs               # List algorithms and helpers
+├── NodeUtilsRecursive.cs      # Recursive list exercises (no loops)
 ├── NodeUtilsRecursiveTests.cs # Tests for NodeUtilsRecursive
-├── NodesCircles.cs  # Circular linked list operations
-├── ChainCycles.cs   # Chains with cycles - Floyd's tortoise and hare
-├── Monomial.cs      # One polynomial term: factor and exponent
-├── Polynomial.cs    # Sort, reduce, format, evaluate and add polynomials
-├── PolynomialTests.cs # Polynomial checks and reference-model tests
-├── TestUtils.cs     # Tests for the NodeUtils methods
-├── Program.cs       # Main + test runners for every part of the project
-├── Card.cs          # Card (number + color)
-├── ItemMrtn.cs      # One marathon result (year + score)
-├── MrtnRunner.cs    # A runner and a list of his results
-├── MrtnRace.cs      # A race and a list of its runners
-├── Perfume.cs       # A perfume and a list of its smells
-└── Smell.cs         # One smell (essence, intensity, concentration)
+├── NodesCircles.cs            # Circular linked list operations
+├── ChainCycles.cs             # Chains with cycles - Floyd's tortoise and hare
+├── Monomial.cs                # One polynomial term: factor and exponent
+├── Polynomial.cs              # Polynomial operations
+├── PolynomialTests.cs         # Polynomial checks and reference-model tests
+├── TestUtils.cs               # Tests for the NodeUtils methods
+├── Program.cs                 # Main and test runners, including TestAllStack
+├── Card.cs                    # Card (number + color)
+├── ItemMrtn.cs                # One marathon result (year + score)
+├── MrtnRunner.cs              # A runner and a list of his results
+├── MrtnRace.cs                # A race and a list of its runners
+├── Perfume.cs                 # A perfume and a list of its smells
+└── Smell.cs                   # One smell (essence, intensity, concentration)
 ```
 
 ## The `Node<T>` Class
@@ -93,7 +96,7 @@ A polynomial is a `Node<Monomial>` chain. Each term stores an integer `factor` a
 - `ReduceSortedPolynomial` combines adjacent equal exponents in an already sorted chain and removes terms whose factor is zero. It can change the head.
 - `PolynomialToString` formats terms in their existing order with the prefix `f(x)=`. It does not sort or reduce. An empty chain formats as `f(x)=0`.
 - `PrintPolynomial` prints the formatted polynomial followed by a newline.
-- `CalcPolynomial` evaluates all terms at an integer x, using `Math.Pow`. An empty chain evaluates to 0.
+- `CalcPolynomial` evaluates all terms at an integer x by multiplying to compute each integer power. An empty chain evaluates to 0.
 - `AddPolynomial` sorts and reduces both inputs, then combines their terms in descending order, omitting zero sums.
 
 Sorting, reduction and addition may change their input chains. Always use the returned head after these operations.
@@ -157,7 +160,7 @@ A generic list class `SimpleList<T>` built on top of `Node<T>`. It keeps the hea
 | --- | --- | --- |
 | `Length` | Number of items | O(1) |
 | `Append(val)` | Adds an item at the end, using `tail` (no walk to the end) | O(1) |
-| `this[i]` get / set | Reads / changes item `i`. Out of range: get returns `default(T)`, set does nothing | O(1) if moving forward from the last access, otherwise O(i) |
+| `this[i]` get / set | Reads / changes item `i`. Out of range: get returns `default(T)`, set does nothing | O(i - lastIndex + 1) when continuing from the saved position, otherwise O(i + 1) |
 | `IndexOf(item)` | Index of the first match, or -1 | O(n) |
 | `Contains(item)` | `true` if the item is in the list | O(n) |
 | `Insert(index, item)` | Inserts at `index` (0 to Length). Out of range: does nothing | O(1) at the start or end, otherwise O(index) |
@@ -180,22 +183,45 @@ Console.Write(list);       // Length: 2 ...
 ```
 
 #### Tests
-`Test_SimpleListSpeed`, `Test_SimpleList`, `Test_NonSequential`, `Test_Bounds` and `Test_SimpleListExtra` check the class. The speed test sums a long list by index (about 2 ms with the saved position). The extra test prints `OK` for `IndexOf`, `Contains`, `Insert` (start, middle, end, out of range) and `RemoveAt` (start, middle, end, out of range).
+`Test_SimpleListSpeed`, `Test_SimpleList`, `Test_NonSequential`, `Test_Bounds` and `Test_SimpleListExtra` check the class. The speed test sums a long list by index using the saved position. The extra test prints `OK` for `IndexOf`, `Contains`, `Insert` (start, middle, end, out of range) and `RemoveAt` (start, middle, end, out of range).
+
+### 10. Stacks - `Stack.cs`, `StackUtils.cs`
+
+`Stack<T>` uses a linked chain and keeps the top at the head. `Push`, `Pop`, `Top` and `IsEmpty` each take O(1) time. Check `IsEmpty()` before calling `Pop()` or `Top()`. The stack prints its top item first: pushing `1`, `2`, then `3` gives `[3, 2, 1]`.
+
+| Questions | Methods |
+| --- | --- |
+| Q1-Q3: Build, transfer and copy | `CreateStackFromArray`, `SpilledOn`, `Clone` |
+| Q4-Q7: Inspect | `GetSize` / `GetSizeRec`, `Sum` / `SumRec`, `IsExist` / `IsExistRec`, `IsSorted` / `IsSortedRec` |
+| Q8-Q11: Work with the ends | `InsertBottom` / `InsertBottomRec`, `RemoveBottom`, `MoveTopToBottom`, `MoveBottomToTop` |
+| Q12-Q15: Work with values and positions | `GetMax`, `RemoveMax` / `RemoveMaxRec`, `InsertAtPos`, `RemoveAtPos` |
+| Q16-Q18: Reorder | `Reverse`, `BuildSorted`, `Sort` |
+| Q19-Q20: Compare, count and remove | `AreEqual`, `CountX`, `RemoveAll` |
+
+- `SpilledOn(from, to)` requires two distinct stacks. It empties `from` and pushes its items onto `to`, reversing the order of the moved items.
+- `InsertAtPos` and `RemoveAtPos` count from the top, starting at 1.
+- `Reverse` changes the original stack. `BuildSorted` returns a new stack with the **largest** value on top and leaves the input unchanged. Empty input gives a new empty stack. `IsSorted` and `IsSortedRec` check for values that never increase from top to bottom.
+- `Sort` reorders the **original** stack with the **smallest** value on top. Both `BuildSorted` and `Sort` take O(n²) time and use O(n) additional space.
+
+```csharp
+Stack<int> stack = StackUtils.CreateStackFromArray(new int[] { 2, 3, 1 });
+Console.WriteLine(stack);                         // [1, 3, 2]
+Console.WriteLine(StackUtils.BuildSorted(stack)); // [3, 2, 1]
+StackUtils.Sort(stack);
+Console.WriteLine(stack);                         // [1, 2, 3]
+```
+
+### 11. Queue - `Queue.cs`
+
+`Queue<T>` is a first-in, first-out linked queue. `Insert` adds to the back, `Remove` takes the front item, and `Head` reads it without removing it. The queue keeps both ends, so these operations and `IsEmpty` take O(1) time. `Head` and `Remove` require a nonempty queue.
 
 ## Running the Project
 
 The repository currently contains source files but no `.sln` or `.csproj`. Use the existing local LinkChain project in Visual Studio, or add the source files to a compatible C# Console App project. When creating a new project, replace its generated entry-point code with this project's `Program.cs` rather than keeping two entry points. Some existing files use .NET Framework-specific namespaces, so a .NET Framework Console App is the closest match for the current sources.
 
-The current `Main` runs the recursive exercise tests:
+`Main` in `Program.cs` calls `TestAllStack()`. The stack tests print `PASS` or `FAIL` for each check and a combined result for each operation they test. `TestInsertBottomRec()` checks a multi-item stack, an empty stack and a one-item stack.
 
-```csharp
-static void Main(string[] args)
-{
-    TestAllSimpleList();;
-}
-```
-
-Older test calls remain commented out in `Program.cs`. To work on another section, disable the recursive call and enable the corresponding older test call, such as `PolynomialTests.RunAll()`, `TestChainCycles()` or `TestUtils.RunAll()`.
+To run another section's tests, comment out `TestAllStack()` and enable the corresponding call in `Main`, such as `TestAllSimpleList()`, `NodeUtilsRecursiveTests.RunAll()`, `PolynomialTests.RunAll()`, `TestChainCycles()` or `TestUtils.RunAll()`.
 
 `TestChainCycles()` covers linear and cyclic chains, cycle measurements, breaking cycles and finding a middle node.
 
