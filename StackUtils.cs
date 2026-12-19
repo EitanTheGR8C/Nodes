@@ -509,9 +509,11 @@ namespace LinkChain
         //Returns:
         public static bool AreEqual<T>(Stack<T> s1, Stack<T> s2)//Q19
         {
-            if ((s1.IsEmpty() && s2.IsEmpty()) || (s1 == null && s2 == null))
+            if(s1 == null || s2 == null)
+                return false;
+            if (s1.IsEmpty() && s2.IsEmpty())
                 return true;
-            if( s1.IsEmpty() || s2.IsEmpty() || s1 == null || s2 == null )
+            if( s1.IsEmpty() || s2.IsEmpty())
                 return false;
             Stack<T> clone1 = Clone(s1);
             Stack<T> clone2 = Clone(s2);
