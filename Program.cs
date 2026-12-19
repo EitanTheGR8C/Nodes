@@ -55,6 +55,7 @@ namespace LinkChain
             TestIsSorted();
             TestIsSortedRec();
             TestInsertBottom();
+            TestInsertBottomRec();
             TestRemoveBottom();
             TestMoveTopToBottom();
             TestMoveBottomToTop();
@@ -135,6 +136,7 @@ namespace LinkChain
 
             CheckStack("GetSizeRec all", c1 && c2 && c3 && c4);
         }
+        
         static void TestSum()
         {
             Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
@@ -224,6 +226,25 @@ namespace LinkChain
 
             CheckStack("InsertBottom all", c1 && c2 && c3 && c4);
         }
+
+        static void TestInsertBottomRec()
+        {
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
+            Stack<int> e = new Stack<int>();
+            Stack<int> one = StackUtils.CreateStackFromArray(new int[] { 9 });
+
+            StackUtils.InsertBottomRec(s, 0);
+            bool c1 = CheckStack("InsertBottomRec adds at bottom", s.ToString() == "[3, 2, 1, 0]");
+
+            StackUtils.InsertBottomRec(e, 5);
+            bool c2 = CheckStack("InsertBottomRec empty", e.ToString() == "[5]");
+
+            StackUtils.InsertBottomRec(one, 4);
+            bool c3 = CheckStack("InsertBottomRec one item", one.ToString() == "[9, 4]");
+
+            CheckStack("InsertBottomRec all", c1 && c2 && c3);
+        }
+
         static void TestRemoveBottom()
         {
             Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });

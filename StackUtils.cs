@@ -240,8 +240,6 @@ namespace LinkChain
         {
             if (s == null)
                 return;
-            if (e == null)
-                return;
             Stack<T> helper = new Stack<T>();
             while (!s.IsEmpty())
             {
@@ -262,7 +260,7 @@ namespace LinkChain
         //Returns: Nothing. Inserts e at the bottom and keeps the other items in order.
         public static void InsertBottomRec<T>(Stack<T> s, T e)//Q8
         {
-            if (s == null || e == null)
+            if (s == null)
                 return;
             if (s.IsEmpty())
             {
@@ -491,7 +489,7 @@ namespace LinkChain
         //Returns: A new stack with the largest value on top, a new empty stack for empty input, or null for null input. Leaves s unchanged.
         public static Stack<int> BuildSorted(Stack<int> s)//Q17
         {
-            if (s == null || s.IsEmpty())
+            if (s == null)
             {
                 return s;
             }
@@ -543,7 +541,7 @@ namespace LinkChain
             {
                 T value1 = clone1.Pop();
                 T value2 = clone2.Pop();
-                if (!value1.Equals(value2))
+                if (!object.Equals(value1, value2))
                 {
                     return false;
                 }
