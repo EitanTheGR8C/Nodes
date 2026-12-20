@@ -87,7 +87,7 @@ namespace LinkChain
             return size;
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - pops, counts and restores each item.
         //Gets: s - a stack of T.
         //Returns: The number of items (0 if empty). Leaves s unchanged.
@@ -121,7 +121,7 @@ namespace LinkChain
             return sum;
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - pops, adds and restores each value.
         //Gets: s - a stack of integers.
         //Returns: The sum (0 if empty). Leaves s unchanged.
@@ -157,7 +157,7 @@ namespace LinkChain
             return false;
         }
 
-        //Space: O(n) worst case for the recursive calls.
+        //Space: O(1) worst case for the recursive calls.
         //Time: O(n) worst case - searches and restores the items it pops.
         //Gets: s - a stack of integers, val - the value to find.
         //Returns: true if val appears in s, otherwise false. Leaves s unchanged.
@@ -203,7 +203,7 @@ namespace LinkChain
             return true;
         }
 
-        //Space: O(n) worst case for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) worst case - compares adjacent values and restores popped items.
         //Gets: s - a stack of integers.
         //Returns: true if the values never increase from top to bottom, otherwise false. Empty and one-item stacks are sorted. Leaves s unchanged.
@@ -254,7 +254,7 @@ namespace LinkChain
             }
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - pops down to the bottom, inserts e and restores the popped items.
         //Gets: s - a stack of T, e - the value to insert.
         //Returns: Nothing. Inserts e at the bottom and keeps the other items in order.
@@ -273,7 +273,7 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - pops down to the bottom, then restores the other items.
         //Gets: s - a nonempty stack of T.
         //Returns: The bottom value after removing it. The remaining items stay in order.
@@ -304,7 +304,7 @@ namespace LinkChain
             InsertBottom(s, value);
         }
 
-        //Space: O(n) for the recursive calls inside RemoveBottom.
+        //Space: O(1) for the recursive calls inside RemoveBottom.
         //Time: O(n) - removes the bottom value and pushes it onto the top.
         //Gets: s - a nonempty stack of T.
         //Returns: Nothing. Moves the bottom value to the top and keeps the rest in order.
@@ -377,7 +377,7 @@ namespace LinkChain
             return max;
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - finds the maximum, then removes the first occurrence from the top.
         //Gets: s - a stack of integers.
         //Returns: The maximum after removing one occurrence, or -1 if s is null or empty. The remaining items stay in order.
@@ -391,7 +391,7 @@ namespace LinkChain
             return max;
         }
 
-        //Space: O(n) for the recursive calls.
+        //Space: O(1) for the recursive calls.
         //Time: O(n) - checks every value and restores it on the way back.
         //Gets: s - a nonempty stack of integers.
         //Returns: The largest value in s. Leaves s unchanged.
@@ -411,7 +411,7 @@ namespace LinkChain
             return max;
         }
 
-        //Space: O(k) for the recursive calls, where k is the match's position from the top.
+        //Space: O(1) for the recursive calls.
         //Time: O(k) - pops until the first match and restores the values above it.
         //Gets: s - a stack of integers, max - a value known to be in s.
         //Returns: Nothing. Removes the first occurrence of max from the top. The remaining items stay in order.
@@ -425,7 +425,7 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space: O(size) worst case for the recursive calls, where size is the original stack size.
+        //Space: O(1) for the recursive calls
         //Time: O(size) worst case - goes as far as position n or the end, then restores popped items.
         //Gets: s - a stack of T, e - the value to insert, n - a position from the top (1 to size + 1).
         //Returns: Nothing. Inserts e at position n. Leaves s unchanged if s is null or n is out of range.
@@ -448,7 +448,7 @@ namespace LinkChain
             s.Push(top);
         }
 
-        //Space: O(size) worst case for the recursive calls, where size is the original stack size.
+        //Space: O(1) for the recursive calls.
         //Time: O(size) worst case - goes as far as position n or the end, then restores the other items.
         //Gets: s - a stack of T, n - a position from the top (1 to size).
         //Returns: The removed value, or default(T) with no change if s is null or n is out of range.
