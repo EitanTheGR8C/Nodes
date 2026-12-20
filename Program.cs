@@ -25,7 +25,8 @@ namespace LinkChain
             //TestSimpleList(); //for Simple List (no extra)
             //TestAllSimpleList(); //for Simple List (with extra)
             #endregion old work
-            //TestAllStack();
+            TestAllStack();
+
             TestAllQueue();
 
         }
@@ -44,6 +45,8 @@ namespace LinkChain
 
         static void TestAllQueue()
         {
+            Console.WriteLine();
+            Console.WriteLine("============================= Test Queue=============================");
             TestCreateQueueFromArray();
             Console.WriteLine("===================================================");
             TestQueueSpillOn();
@@ -484,6 +487,7 @@ namespace LinkChain
 
         static void TestAllStack()
         {
+            Console.WriteLine("============================= Test Stack =============================");
             TestCreateStackFromArray();
             TestSpilledOn();
             TestClone();

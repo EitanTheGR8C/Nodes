@@ -18,7 +18,14 @@ namespace LinkChain
         //Returns: A new queue with the array items in order, arr[0] at the head.
         public static Queue<T> CreateQueueFromArray<T>(T[] arr)//Q1
         {
-            return null;
+            if(arr == null)
+                return null;
+            Queue<T> queue = new Queue<T>();
+            for (int i = 0; i < arr.Length; i++)
+            {
+                queue.Insert(arr[i]);
+            }
+            return queue;
         }
 
         //Space:
@@ -27,6 +34,18 @@ namespace LinkChain
         //Returns: Nothing. Empties from and adds its values to the end of to.
         public static void SpillOn<T>(Queue<T> from, Queue<T> to)//Q2
         {
+            if (from == null)
+                return;
+            if (to == null)
+            {
+                from = null;
+                return;
+            }
+            while (!from.IsEmpty())
+            {
+                T value = from.Remove();
+                to.Insert(value);
+            }
         }
 
         //Space:
@@ -35,7 +54,18 @@ namespace LinkChain
         //Returns: A separate queue with the same values in the same order. Leaves q unchanged.
         public static Queue<T> Clone<T>(Queue<T> q)//Q3
         {
-            return null;
+            if (q == null)
+                return null;
+            Queue<T> helper = new Queue<T>();
+            SpillOn<T>(q, helper);
+            Queue<T> clone = new Queue<T>();
+            while (!helper.IsEmpty())
+            {
+                T value = helper.Remove();
+                q.Insert(value);
+                clone.Insert(value);
+            }
+            return clone;
         }
 
         //Space:
@@ -44,7 +74,18 @@ namespace LinkChain
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a helper queue.
         public static int Size<T>(Queue<T> q)//Q4
         {
-            return 0;
+            Queue<T> helper = new Queue<T>();
+            int size = 0;
+            while (!q.IsEmpty())
+            {
+                helper.Insert(q.Remove());
+                size++;
+            }
+            while (!helper.IsEmpty())
+            {
+                q.Insert(helper.Remove());
+            }
+            return size;
         }
 
         //Space:
@@ -53,7 +94,17 @@ namespace LinkChain
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a sentinel value, no extra data structure.
         public static int SizeSentinel<T>(Queue<T> q)//Q4 second way
         {
-            return 0;
+            T sentinel = default(T);
+            q.Insert(sentinel);
+            int size = 0;
+            T value = q.Remove();
+            while (!value.Equals(sentinel))
+            {
+                size++;
+                q.Insert(value);
+                value = q.Remove();
+            }
+            return size;
         }
 
         //Space:
@@ -62,7 +113,15 @@ namespace LinkChain
         //Returns: The sum (0 if empty). Leaves q unchanged.
         public static int Sum(Queue<int> q)//Q5
         {
-            return 0;
+            int sum = 0;
+            if (q == null)
+                return -1;
+            Queue<int> clone = Clone(q);
+            while (!clone.IsEmpty())
+            {
+                sum += clone.Remove();
+            }
+            return sum;
         }
 
         //Space:
@@ -71,6 +130,15 @@ namespace LinkChain
         //Returns: True if x is in the queue. Leaves q unchanged.
         public static bool IsExist(Queue<int> q, int x)//Q6
         {
+            if(q == null)
+                return false;
+            Queue<int> clone = Clone(q);
+            while (!clone.IsEmpty())
+            {
+                int num = q.Remove();
+                if(num == x)
+                    return true;
+            }
             return false;
         }
 
@@ -80,7 +148,17 @@ namespace LinkChain
         //Returns: How many times x appears. Leaves q unchanged.
         public static int Count(Queue<int> q, int x)//Q7
         {
-            return 0;
+            if (q == null)
+                return -1;
+            Queue<int> clone = Clone(q);
+            int cnt = 0;
+            while (!clone.IsEmpty())
+            {
+                int num = clone.Remove();
+                if (num == x)
+                    cnt++;
+            }
+            return cnt;
         }
 
         //Space:
@@ -89,7 +167,14 @@ namespace LinkChain
         //Returns: The value of the last item in the queue. Leaves q unchanged.
         public static int Last(Queue<int> q)//Q8a
         {
-            return 0;
+            int size = Size(q);
+            int last = q.Head();
+            for (int i = 0; i < size; i++)
+            {
+                last = q.Remove();
+                q.Insert(last);
+            }
+            return last;
         }
 
         //Space:
@@ -98,6 +183,11 @@ namespace LinkChain
         //Returns: Nothing. Moves the last item to the head of the queue.
         public static void LastToHead(Queue<int> q)//Q8b
         {
+            int size = Size(q);
+            for (int i = 0; i < size - 1; i++)
+            {
+                q.Insert(q.Remove());
+            }
         }
 
         //Space:
