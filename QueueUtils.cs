@@ -196,7 +196,18 @@ namespace LinkChain
         //Returns: The value at position n. Define what happens for an invalid position. Leaves q unchanged.
         public static int GetAt(Queue<int> q, int n)//Q9
         {
-            return 0;
+            int size = Size(q);
+            if (n < 1 || n > size)
+                return -1;
+            int value = -1;
+            for (int i = 1; i <= size; i++)
+            {
+                int x = q.Remove();
+                if (i == n)
+                    value = x;
+                q.Insert(x);
+            }
+            return value;
         }
 
         //Space:
@@ -205,6 +216,17 @@ namespace LinkChain
         //Returns: Nothing. Inserts x at position n. Define what happens for an invalid position.
         public static void InsertAt(Queue<int> q, int n, int x)//Q9
         {
+            int size = Size(q);
+            if (n < 1 || n > size + 1)
+                return;
+            for (int i = 1; i <= size; i++)
+            {
+                if (i == n)
+                    q.Insert(x);
+                q.Insert(q.Remove());
+            }
+            if (n == size + 1)
+                q.Insert(x);
         }
 
         //Space:
@@ -213,7 +235,19 @@ namespace LinkChain
         //Returns: The removed value. Removes the item at position n. Define what happens for an invalid position.
         public static int RemoveAt(Queue<int> q, int n)//Q9
         {
-            return 0;
+            int size = Size(q);
+            if (n < 1 || n > size)
+                return -1;
+            int value = -1;
+            for (int i = 1; i <= size; i++)
+            {
+                int x = q.Remove();
+                if (i == n)
+                    value = x;
+                else
+                    q.Insert(x);
+            }
+            return value;
         }
 
         //Space:
@@ -222,7 +256,20 @@ namespace LinkChain
         //Returns: True if the queue is sorted ascending (smallest at the head). Empty and single-item queues count as sorted. Leaves q unchanged.
         public static bool IsSorted(Queue<int> q)//Q10
         {
-            return false;
+            if(q == null)
+                return false;
+            if(q.IsEmpty())
+                return true;
+            Queue<int> clone = Clone(q);
+            int last = clone.Remove();
+            while (!clone.IsEmpty())
+            {
+                int current = clone.Remove();
+                if (last > current)
+                    return false;
+                last = current;
+            }
+            return true;
         }
 
         //Space:
@@ -231,6 +278,7 @@ namespace LinkChain
         //Returns: Nothing. Inserts x so the queue stays sorted.
         public static void InsertSorted(Queue<int> q, int x)//Q11
         {
+
         }
 
         //Space:
