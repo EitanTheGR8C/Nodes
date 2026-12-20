@@ -25,9 +25,450 @@ namespace LinkChain
             //TestSimpleList(); //for Simple List (no extra)
             //TestAllSimpleList(); //for Simple List (with extra)
             #endregion old work
-            TestAllStack();
+            //TestAllStack();
+            TestAllQueue();
 
         }
+
+
+        #region Queue
+
+        static bool CheckQueue(string name, bool cond)
+        {
+            if (cond)
+                Console.WriteLine("PASS: " + name);
+            else
+                Console.WriteLine("FAIL: " + name);
+            return cond;
+        }
+
+        static void TestAllQueue()
+        {
+            TestCreateQueueFromArray();
+            Console.WriteLine("===================================================");
+            TestQueueSpillOn();
+            Console.WriteLine("===================================================");
+            TestQueueClone();
+            Console.WriteLine("===================================================");
+            TestQueueSize();
+            Console.WriteLine("===================================================");
+            TestQueueSizeSentinel();
+            Console.WriteLine("===================================================");
+            TestQueueSum();
+            Console.WriteLine("===================================================");
+            TestQueueIsExist();
+            Console.WriteLine("===================================================");
+            TestQueueCount();
+            Console.WriteLine("===================================================");
+            TestQueueLast();
+            Console.WriteLine("===================================================");
+            TestQueueLastToHead();
+            Console.WriteLine("===================================================");
+            TestQueueGetAt();
+            Console.WriteLine("===================================================");
+            TestQueueInsertAt();
+            Console.WriteLine("===================================================");
+            TestQueueRemoveAt();
+            Console.WriteLine("===================================================");
+            TestQueueIsSorted();
+            Console.WriteLine("===================================================");
+            TestQueueInsertSorted();
+            Console.WriteLine("===================================================");
+            TestQueueMin();
+            Console.WriteLine("===================================================");
+            TestQueueMax();
+            Console.WriteLine("===================================================");
+            TestQueueRemoveMin();
+            Console.WriteLine("===================================================");
+            TestQueueRemoveAll();
+            Console.WriteLine("===================================================");
+            TestQueueRemoveDuplicates();
+            Console.WriteLine("===================================================");
+            TestQueueReverseWithStack();
+            Console.WriteLine("===================================================");
+            TestQueueReverseWithList();
+            Console.WriteLine("===================================================");
+            TestQueueReverseWithArray();
+            Console.WriteLine("===================================================");
+            TestQueueReverseRec();
+            Console.WriteLine("===================================================");
+            TestQueueSort();
+            Console.WriteLine("===================================================");
+            TestQueueSortedCopy();
+            Console.WriteLine("===================================================");
+            TestQueueMerge();
+            Console.WriteLine("===================================================");
+            TestQueueRotate();
+        }
+
+        static void TestCreateQueueFromArray()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("CreateQueueFromArray order", q.ToString() == "[1, 2, 3]");
+            bool c2 = CheckQueue("CreateQueueFromArray head first", QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 }).Remove() == 1);
+            bool c3 = CheckQueue("CreateQueueFromArray empty", QueueUtils.CreateQueueFromArray(new int[0]).IsEmpty());
+            bool c4 = CheckQueue("CreateQueueFromArray one item", QueueUtils.CreateQueueFromArray(new int[] { 7 }).Head() == 7);
+
+            CheckQueue("CreateQueueFromArray all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestQueueSpillOn()
+        {
+            Queue<int> from = QueueUtils.CreateQueueFromArray(new int[] { 1, 2 });
+            Queue<int> to = QueueUtils.CreateQueueFromArray(new int[] { 3, 4 });
+            QueueUtils.SpillOn(from, to);
+
+            bool c1 = CheckQueue("SpillOn empties from", from.IsEmpty());
+            bool c2 = CheckQueue("SpillOn appends to end", to.ToString() == "[3, 4, 1, 2]");
+
+            Queue<int> to3 = QueueUtils.CreateQueueFromArray(new int[] { 5 });
+            QueueUtils.SpillOn(new Queue<int>(), to3);
+            bool c3 = CheckQueue("SpillOn empty from", to3.ToString() == "[5]");
+
+            CheckQueue("SpillOn all", c1 && c2 && c3);
+        }
+
+        static void TestQueueClone()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            Queue<int> copy = QueueUtils.Clone(q);
+
+            bool c1 = CheckQueue("Clone same content", copy.ToString() == "[1, 2, 3]");
+            bool c2 = CheckQueue("Clone keeps original", q.ToString() == "[1, 2, 3]");
+            copy.Insert(4);
+            bool c3 = CheckQueue("Clone is separate", copy.ToString() == "[1, 2, 3, 4]" && q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("Clone all", c1 && c2 && c3);
+        }
+
+        static void TestQueueSize()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("Size 3 items", QueueUtils.Size(q) == 3);
+            bool c2 = CheckQueue("Size empty", QueueUtils.Size(new Queue<int>()) == 0);
+            bool c3 = CheckQueue("Size keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("Size all", c1 && c2 && c3);
+        }
+
+        static void TestQueueSizeSentinel()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("SizeSentinel 3 items", QueueUtils.SizeSentinel(q) == 3);
+            bool c2 = CheckQueue("SizeSentinel empty", QueueUtils.SizeSentinel(new Queue<int>()) == 0);
+            bool c3 = CheckQueue("SizeSentinel keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("SizeSentinel all", c1 && c2 && c3);
+        }
+
+        static void TestQueueSum()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("Sum 1+2+3", QueueUtils.Sum(q) == 6);
+            bool c2 = CheckQueue("Sum empty", QueueUtils.Sum(new Queue<int>()) == 0);
+            bool c3 = CheckQueue("Sum keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("Sum all", c1 && c2 && c3);
+        }
+
+        static void TestQueueIsExist()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("IsExist found", QueueUtils.IsExist(q, 2) == true);
+            bool c2 = CheckQueue("IsExist missing", QueueUtils.IsExist(q, 9) == false);
+            bool c3 = CheckQueue("IsExist keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("IsExist all", c1 && c2 && c3);
+        }
+
+        static void TestQueueCount()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 2, 3, 2 });
+
+            bool c1 = CheckQueue("Count three 2s", QueueUtils.Count(q, 2) == 3);
+            bool c2 = CheckQueue("Count missing", QueueUtils.Count(q, 9) == 0);
+            bool c3 = CheckQueue("Count keeps queue", q.ToString() == "[1, 2, 2, 3, 2]");
+
+            CheckQueue("Count all", c1 && c2 && c3);
+        }
+
+        static void TestQueueLast()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("Last value", QueueUtils.Last(q) == 3);
+            bool c2 = CheckQueue("Last keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("Last all", c1 && c2);
+        }
+
+        static void TestQueueLastToHead()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.LastToHead(q);
+
+            bool c1 = CheckQueue("LastToHead order", q.ToString() == "[3, 1, 2]");
+
+            Queue<int> one = QueueUtils.CreateQueueFromArray(new int[] { 7 });
+            QueueUtils.LastToHead(one);
+            bool c2 = CheckQueue("LastToHead one item", one.ToString() == "[7]");
+
+            CheckQueue("LastToHead all", c1 && c2);
+        }
+
+        static void TestQueueGetAt()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+
+            bool c1 = CheckQueue("GetAt first", QueueUtils.GetAt(q, 1) == 1);
+            bool c2 = CheckQueue("GetAt middle", QueueUtils.GetAt(q, 2) == 2);
+            bool c3 = CheckQueue("GetAt last", QueueUtils.GetAt(q, 3) == 3);
+            bool c4 = CheckQueue("GetAt keeps queue", q.ToString() == "[1, 2, 3]");
+
+            CheckQueue("GetAt all", c1 && c2 && c3 && c4);
+            // add a check for an invalid position once you decide what happens
+        }
+
+        static void TestQueueInsertAt()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.InsertAt(q, 2, 9);
+            bool c1 = CheckQueue("InsertAt middle", q.ToString() == "[1, 9, 2, 3]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.InsertAt(q2, 1, 9);
+            bool c2 = CheckQueue("InsertAt head", q2.ToString() == "[9, 1, 2, 3]");
+
+            Queue<int> q3 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.InsertAt(q3, 4, 9);
+            bool c3 = CheckQueue("InsertAt end", q3.ToString() == "[1, 2, 3, 9]");
+
+            CheckQueue("InsertAt all", c1 && c2 && c3);
+        }
+
+        static void TestQueueRemoveAt()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            bool c1 = CheckQueue("RemoveAt returns value", QueueUtils.RemoveAt(q, 2) == 2);
+            bool c2 = CheckQueue("RemoveAt removes", q.ToString() == "[1, 3]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.RemoveAt(q2, 1);
+            bool c3 = CheckQueue("RemoveAt head", q2.ToString() == "[2, 3]");
+
+            CheckQueue("RemoveAt all", c1 && c2 && c3);
+        }
+
+        static void TestQueueIsSorted()
+        {
+            Queue<int> sorted = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            Queue<int> notSorted = QueueUtils.CreateQueueFromArray(new int[] { 1, 3, 2 });
+
+            bool c1 = CheckQueue("IsSorted sorted", QueueUtils.IsSorted(sorted) == true);
+            bool c2 = CheckQueue("IsSorted not sorted", QueueUtils.IsSorted(notSorted) == false);
+            bool c3 = CheckQueue("IsSorted empty", QueueUtils.IsSorted(new Queue<int>()) == true);
+            bool c4 = CheckQueue("IsSorted one item", QueueUtils.IsSorted(QueueUtils.CreateQueueFromArray(new int[] { 7 })) == true);
+            bool c5 = CheckQueue("IsSorted keeps queue", sorted.ToString() == "[1, 2, 3]");
+
+            CheckQueue("IsSorted all", c1 && c2 && c3 && c4 && c5);
+        }
+
+        static void TestQueueInsertSorted()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 3, 5 });
+            QueueUtils.InsertSorted(q, 4);
+            bool c1 = CheckQueue("InsertSorted middle", q.ToString() == "[1, 3, 4, 5]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 3, 5 });
+            QueueUtils.InsertSorted(q2, 0);
+            bool c2 = CheckQueue("InsertSorted head", q2.ToString() == "[0, 1, 3, 5]");
+
+            Queue<int> q3 = QueueUtils.CreateQueueFromArray(new int[] { 1, 3, 5 });
+            QueueUtils.InsertSorted(q3, 9);
+            bool c3 = CheckQueue("InsertSorted end", q3.ToString() == "[1, 3, 5, 9]");
+
+            Queue<int> q4 = new Queue<int>();
+            QueueUtils.InsertSorted(q4, 2);
+            bool c4 = CheckQueue("InsertSorted empty", q4.ToString() == "[2]");
+
+            CheckQueue("InsertSorted all", c1 && c2 && c3 && c4);
+        }
+
+        static void TestQueueMin()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 3, 1, 2 });
+
+            bool c1 = CheckQueue("Min value", QueueUtils.Min(q) == 1);
+            bool c2 = CheckQueue("Min keeps queue", q.ToString() == "[3, 1, 2]");
+            bool c3 = CheckQueue("Min negative", QueueUtils.Min(QueueUtils.CreateQueueFromArray(new int[] { 5, -7, 2 })) == -7);
+
+            CheckQueue("Min all", c1 && c2 && c3);
+        }
+
+        static void TestQueueMax()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 3, 1, 2 });
+
+            bool c1 = CheckQueue("Max value", QueueUtils.Max(q) == 3);
+            bool c2 = CheckQueue("Max keeps queue", q.ToString() == "[3, 1, 2]");
+            bool c3 = CheckQueue("Max negative", QueueUtils.Max(QueueUtils.CreateQueueFromArray(new int[] { -5, -7, -2 })) == -2);
+
+            CheckQueue("Max all", c1 && c2 && c3);
+        }
+
+        static void TestQueueRemoveMin()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 3, 1, 2, 1 });
+
+            bool c1 = CheckQueue("RemoveMin returns min", QueueUtils.RemoveMin(q) == 1);
+            bool c2 = CheckQueue("RemoveMin first appearance", q.ToString() == "[3, 2, 1]");
+
+            CheckQueue("RemoveMin all", c1 && c2);
+        }
+
+        static void TestQueueRemoveAll()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 1, 3, 1 });
+            QueueUtils.RemoveAll(q, 1);
+            bool c1 = CheckQueue("RemoveAll removes all", q.ToString() == "[2, 3]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.RemoveAll(q2, 9);
+            bool c2 = CheckQueue("RemoveAll missing", q2.ToString() == "[1, 2, 3]");
+
+            CheckQueue("RemoveAll all", c1 && c2);
+        }
+
+        static void TestQueueRemoveDuplicates()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 5, 3, 5, 2, 3, 5 });
+            QueueUtils.RemoveDuplicates(q);
+            bool c1 = CheckQueue("RemoveDuplicates sheet example", q.ToString() == "[5, 3, 2]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.RemoveDuplicates(q2);
+            bool c2 = CheckQueue("RemoveDuplicates no dups", q2.ToString() == "[1, 2, 3]");
+
+            CheckQueue("RemoveDuplicates all", c1 && c2);
+        }
+
+        static void TestQueueReverseWithStack()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.ReverseWithStack(q);
+
+            bool c1 = CheckQueue("ReverseWithStack order", q.ToString() == "[3, 2, 1]");
+
+            Queue<int> empty = new Queue<int>();
+            QueueUtils.ReverseWithStack(empty);
+            bool c2 = CheckQueue("ReverseWithStack empty", empty.IsEmpty());
+
+            CheckQueue("ReverseWithStack all", c1 && c2);
+        }
+
+        static void TestQueueReverseWithList()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.ReverseWithList(q);
+
+            bool c1 = CheckQueue("ReverseWithList order", q.ToString() == "[3, 2, 1]");
+
+            Queue<int> empty = new Queue<int>();
+            QueueUtils.ReverseWithList(empty);
+            bool c2 = CheckQueue("ReverseWithList empty", empty.IsEmpty());
+
+            CheckQueue("ReverseWithList all", c1 && c2);
+        }
+
+        static void TestQueueReverseWithArray()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.ReverseWithArray(q);
+
+            bool c1 = CheckQueue("ReverseWithArray order", q.ToString() == "[3, 2, 1]");
+
+            Queue<int> empty = new Queue<int>();
+            QueueUtils.ReverseWithArray(empty);
+            bool c2 = CheckQueue("ReverseWithArray empty", empty.IsEmpty());
+
+            CheckQueue("ReverseWithArray all", c1 && c2);
+        }
+
+        static void TestQueueReverseRec()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.ReverseRec(q);
+
+            bool c1 = CheckQueue("ReverseRec order", q.ToString() == "[3, 2, 1]");
+
+            Queue<int> empty = new Queue<int>();
+            QueueUtils.ReverseRec(empty);
+            bool c2 = CheckQueue("ReverseRec empty", empty.IsEmpty());
+
+            CheckQueue("ReverseRec all", c1 && c2);
+        }
+
+        static void TestQueueSort()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 3, 1, 2 });
+            QueueUtils.Sort(q);
+            bool c1 = CheckQueue("Sort order", q.ToString() == "[1, 2, 3]");
+
+            Queue<int> sorted = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
+            QueueUtils.Sort(sorted);
+            bool c2 = CheckQueue("Sort already sorted", sorted.ToString() == "[1, 2, 3]");
+
+            CheckQueue("Sort all", c1 && c2);
+        }
+
+        static void TestQueueSortedCopy()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 3, 1, 2 });
+            Queue<int> copy = QueueUtils.SortedCopy(q);
+
+            bool c1 = CheckQueue("SortedCopy sorted", copy.ToString() == "[1, 2, 3]");
+            bool c2 = CheckQueue("SortedCopy keeps original", q.ToString() == "[3, 1, 2]");
+
+            CheckQueue("SortedCopy all", c1 && c2);
+        }
+
+        static void TestQueueMerge()
+        {
+            Queue<int> q1 = QueueUtils.CreateQueueFromArray(new int[] { 1, 3, 5 });
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 2, 4 });
+
+            bool c1 = CheckQueue("Merge order", QueueUtils.Merge(q1, q2).ToString() == "[1, 2, 3, 4, 5]");
+
+            Queue<int> empty = new Queue<int>();
+            Queue<int> full = QueueUtils.CreateQueueFromArray(new int[] { 1, 2 });
+            bool c2 = CheckQueue("Merge with empty", QueueUtils.Merge(empty, full).ToString() == "[1, 2]");
+
+            CheckQueue("Merge all", c1 && c2);
+        }
+
+        static void TestQueueRotate()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3, 4, 5 });
+            QueueUtils.Rotate(q, 2);
+            bool c1 = CheckQueue("Rotate k=2", q.ToString() == "[3, 4, 5, 1, 2]");
+
+            Queue<int> q2 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3, 4, 5 });
+            QueueUtils.Rotate(q2, 5);
+            bool c2 = CheckQueue("Rotate full round", q2.ToString() == "[1, 2, 3, 4, 5]");
+
+            Queue<int> q3 = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3, 4, 5 });
+            QueueUtils.Rotate(q3, 7);
+            bool c3 = CheckQueue("Rotate k bigger than size", q3.ToString() == "[3, 4, 5, 1, 2]");
+
+            CheckQueue("Rotate all", c1 && c2 && c3);
+        }
+
+        #endregion Queue
 
 
         #region Stack

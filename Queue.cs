@@ -12,61 +12,70 @@ namespace LinkChain
     /// </summary>
     internal class Queue<T>
     {
-        private Node<T> first;
-        private Node<T> last;
+        private Node<T> head;
+        private Node<T> tail;
 
+        // בונה תור ריק, O(1)
         public Queue()
         {
-            first = null;
-            last = null;
+            this.head = null;
+            this.tail = null;
         }
 
+        // מחזירה true אם התור ריק, O(1)
+        public bool IsEmpty()
+        {
+            return this.head == null;
+        }
+
+        // מכניסה את x לסוף התור, O(1)
         public void Insert(T x)
         {
             Node<T> newNode = new Node<T>(x);
-            if (last == null)
-                first = newNode;
+            if (IsEmpty())
+            {
+                this.head = newNode;
+                this.tail = newNode;
+            }
             else
-                last.SetNext(newNode);
-
-            last = newNode;
+            {
+                this.tail.SetNext(newNode);
+                this.tail = newNode;
+            }
         }
 
+        // מוציאה ומחזירה את הערך שבראש התור. הנחה: התור לא ריק, O(1)
         public T Remove()
         {
-            T toReturn = first.GetValue();
-            first = first.GetNext();
-            if (first == null)
-                last = null;
-
-            return toReturn;
+            T value = this.head.GetValue();
+            this.head = this.head.GetNext();
+            if (this.head == null)
+                this.tail = null;
+            return value;
         }
 
+        // מחזירה את הערך שבראש התור בלי להוציא אותו. הנחה: התור לא ריק, O(1)
         public T Head()
         {
-            return first.GetValue();
+            return this.head.GetValue();
         }
 
-        public bool IsEmpty()
-        {
-            return first == null;
-        }
-
+        // מחזירה מחרוזת המתארת את התור, ראש התור משמאל, O(n)
         public override string ToString()
         {
+            if (IsEmpty())
+                return "[]";
             string s = "[";
-            Node<T> pos = first;
-
-            while (pos != null)
+            Node<T> current = this.head;
+            while (current != null)
             {
-                s += pos.GetValue();
-                pos = pos.GetNext();
-
-                if (pos != null)
-                    s += ",";
+                s += current.GetValue();
+                current = current.GetNext();
+                if (current != null)
+                    s += ", ";
             }
-
-            return s + "]";
+            s += "]";
+            return s;
         }
     }
 }
