@@ -102,8 +102,67 @@ namespace LinkChain
             TestQueueMerge();
             Console.WriteLine("===================================================");
             TestQueueRotate();
+            Console.WriteLine("===================================================");
+            TestQueueNullInputs();
         }
 
+        static void TestQueueNullInputs()
+        {
+            CheckQueue("CreateQueueFromArray null", QueueUtils.CreateQueueFromArray<int>(null) == null);
+
+            Queue<int> to = QueueUtils.CreateQueueFromArray(new int[] { 5 });
+            QueueUtils.SpillOn<int>(null, to);
+            CheckQueue("SpillOn null source", to != null && to.ToString() == "[5]");
+            Queue<int> from = QueueUtils.CreateQueueFromArray(new int[] { 1, 2 });
+            QueueUtils.SpillOn<int>(from, null);
+            CheckQueue("SpillOn null destination", from != null && from.ToString() == "[1, 2]");
+            QueueUtils.SpillOn<int>(null, null);
+            CheckQueue("SpillOn both null", true);
+
+            CheckQueue("Clone null", QueueUtils.Clone<int>(null) == null);
+            CheckQueue("Size null", QueueUtils.Size<int>(null) == 0);
+            CheckQueue("SizeSentinel null", QueueUtils.SizeSentinel<int>(null) == 0);
+            CheckQueue("Sum null", QueueUtils.Sum(null) == -1);
+            CheckQueue("IsExist null", !QueueUtils.IsExist(null, 5));
+            CheckQueue("Count null", QueueUtils.Count(null, 5) == -1);
+            CheckQueue("Last null", QueueUtils.Last(null) == -1);
+            QueueUtils.LastToHead(null);
+            CheckQueue("LastToHead null", true);
+            CheckQueue("GetAt null", QueueUtils.GetAt(null, 1) == -1);
+            QueueUtils.InsertAt(null, 1, 5);
+            CheckQueue("InsertAt null", true);
+            CheckQueue("RemoveAt null", QueueUtils.RemoveAt(null, 1) == -1);
+            CheckQueue("IsSorted null", !QueueUtils.IsSorted(null));
+            QueueUtils.InsertSorted(null, 5);
+            CheckQueue("InsertSorted null", true);
+            CheckQueue("Min null", QueueUtils.Min(null) == -1);
+            CheckQueue("Max null", QueueUtils.Max(null) == -1);
+            CheckQueue("RemoveMin null", QueueUtils.RemoveMin(null) == -1);
+            QueueUtils.RemoveAll(null, 5);
+            CheckQueue("RemoveAll null", true);
+            QueueUtils.RemoveDuplicates(null);
+            CheckQueue("RemoveDuplicates null", true);
+            QueueUtils.ReverseWithStack<int>(null);
+            CheckQueue("ReverseWithStack null", true);
+            QueueUtils.ReverseWithList<int>(null);
+            CheckQueue("ReverseWithList null", true);
+            QueueUtils.ReverseWithArray<int>(null);
+            CheckQueue("ReverseWithArray null", true);
+            QueueUtils.ReverseRec<int>(null);
+            CheckQueue("ReverseRec null", true);
+            QueueUtils.Sort(null);
+            CheckQueue("Sort null", true);
+
+            Queue<int> copy = QueueUtils.SortedCopy(null);
+            CheckQueue("SortedCopy null", copy != null && copy.IsEmpty());
+
+            Queue<int> original = QueueUtils.CreateQueueFromArray(new int[] { 1, 2 });
+            CheckQueue("Merge first null", original != null && QueueUtils.Merge(null, original) == original && original.ToString() == "[1, 2]");
+            CheckQueue("Merge second null", original != null && QueueUtils.Merge(original, null) == original && original.ToString() == "[1, 2]");
+            CheckQueue("Merge both null", QueueUtils.Merge(null, null) == null);
+            QueueUtils.Rotate<int>(null, 2);
+            CheckQueue("Rotate null", true);
+        }
         static void TestCreateQueueFromArray()
         {
             Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
