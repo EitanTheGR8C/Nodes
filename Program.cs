@@ -120,8 +120,8 @@ namespace LinkChain
             CheckQueue("SpillOn both null", true);
 
             CheckQueue("Clone null", QueueUtils.Clone<int>(null) == null);
-            CheckQueue("Size null", QueueUtils.Size<int>(null) == 0);
-            CheckQueue("SizeSentinel null", QueueUtils.SizeSentinel<int>(null) == 0);
+            CheckQueue("Size null", QueueUtils.Size<int>(null) == -1);
+            CheckQueue("SizeSentinel null", QueueUtils.SizeSentinel<int>(null) == -1);
             CheckQueue("Sum null", QueueUtils.Sum(null) == -1);
             CheckQueue("IsExist null", !QueueUtils.IsExist(null, 5));
             CheckQueue("Count null", QueueUtils.Count(null, 5) == -1);

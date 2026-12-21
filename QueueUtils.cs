@@ -74,6 +74,8 @@ namespace LinkChain
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a helper queue.
         public static int Size<T>(Queue<T> q)//Q4
         {
+            if (q == null)
+                return -1;
             Queue<T> helper = new Queue<T>();
             int size = 0;
             while (!q.IsEmpty())
@@ -94,6 +96,8 @@ namespace LinkChain
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a sentinel value, no extra data structure.
         public static int SizeSentinel<T>(Queue<T> q)//Q4 second way
         {
+            if(q == null) 
+                return -1;
             T sentinel = default(T);
             q.Insert(sentinel);
             int size = 0;
@@ -167,6 +171,8 @@ namespace LinkChain
         //Returns: The value of the last item in the queue. Leaves q unchanged.
         public static int Last(Queue<int> q)//Q8a
         {
+            if (q == null)
+                return -1;
             int size = Size(q);
             int last = q.Head();
             for (int i = 0; i < size; i++)
@@ -278,6 +284,8 @@ namespace LinkChain
         //Returns: Nothing. Inserts x so the queue stays sorted.
         public static void InsertSorted(Queue<int> q, int x)//Q11
         {
+            if(q == null)
+                return;
             int size = Size(q);
             bool inserted = false;
             for (int i = 0; i < size; i++)
@@ -363,7 +371,7 @@ namespace LinkChain
         //Returns: Nothing. Removes every appearance of x from the queue.
         public static void RemoveAll(Queue<int> q, int x)//Q13
         {
-            if (q.IsEmpty() || q == null)
+            if (q == null || q.IsEmpty())
                 return;
             int size = Size(q);
 
