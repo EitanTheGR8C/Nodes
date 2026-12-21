@@ -12,8 +12,8 @@ namespace LinkChain
     /// </summary>
     internal class QueueUtils
     {
-        //Space:
-        //Time:
+        //Space: O(n) - creates a new Queue.
+        //Time: O(n) - goes over full arr once.
         //Gets: arr - an array of T.
         //Returns: A new queue with the array items in order, arr[0] at the head.
         public static Queue<T> CreateQueueFromArray<T>(T[] arr)//Q1
@@ -28,8 +28,8 @@ namespace LinkChain
             return queue;
         }
 
-        //Space:
-        //Time:
+        //Space: O(1) - no new Queues created.
+        //Time: O(n) - goes over all nodes in from.
         //Gets: from and to - two queues of T (to does not have to be empty).
         //Returns: Nothing. Empties from and adds its values to the end of to.
         public static void SpillOn<T>(Queue<T> from, Queue<T> to)//Q2
@@ -48,8 +48,8 @@ namespace LinkChain
             }
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) - creates a copy (clone) of q.
+        //Time: O(n) - goes over all nodes in q.
         //Gets: q - a queue of T.
         //Returns: A separate queue with the same values in the same order. Leaves q unchanged.
         public static Queue<T> Clone<T>(Queue<T> q)//Q3
@@ -68,8 +68,8 @@ namespace LinkChain
             return clone;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) - creates helper.
+        //Time: O(n) - goes over all nodes twise (2n becomes n).
         //Gets: q - a queue of T.
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a helper queue.
         public static int Size<T>(Queue<T> q)//Q4
@@ -88,8 +88,8 @@ namespace LinkChain
             return size;
         }
 
-        //Space:
-        //Time:
+        //Space: O(1) - creates only 1 node (sentinel).
+        //Time: O(n) - goes over all nodes in q.
         //Gets: q - a queue of T.
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a sentinel value, no extra data structure.
         public static int SizeSentinel<T>(Queue<T> q)//Q4 second way
