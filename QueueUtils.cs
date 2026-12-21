@@ -107,7 +107,7 @@ namespace LinkChain
             return size;
         }
 
-        //Space:
+        //Space: 
         //Time:
         //Gets: q - a queue of integers.
         //Returns: The sum (0 if empty). Leaves q unchanged.
@@ -130,12 +130,12 @@ namespace LinkChain
         //Returns: True if x is in the queue. Leaves q unchanged.
         public static bool IsExist(Queue<int> q, int x)//Q6
         {
-            if(q == null)
+            if(q == null || q.IsEmpty())
                 return false;
             Queue<int> clone = Clone(q);
             while (!clone.IsEmpty())
             {
-                int num = q.Remove();
+                int num = clone.Remove();
                 if(num == x)
                     return true;
             }
@@ -363,7 +363,7 @@ namespace LinkChain
         //Returns: Nothing. Removes every appearance of x from the queue.
         public static void RemoveAll(Queue<int> q, int x)//Q13
         {
-            if (!q.IsEmpty() || q == null)
+            if (q.IsEmpty() || q == null)
                 return;
             int size = Size(q);
 
