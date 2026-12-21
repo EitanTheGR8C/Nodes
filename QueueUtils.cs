@@ -278,7 +278,19 @@ namespace LinkChain
         //Returns: Nothing. Inserts x so the queue stays sorted.
         public static void InsertSorted(Queue<int> q, int x)//Q11
         {
-
+            int size = Size(q);
+            bool inserted = false;
+            for (int i = 0; i < size; i++)
+            {
+                if (!inserted && q.Head() > x)
+                {
+                    q.Insert(x);
+                    inserted = true;
+                }
+                q.Insert(q.Remove());
+            }
+            if (!inserted)
+                q.Insert(x);
         }
 
         //Space:
@@ -286,8 +298,19 @@ namespace LinkChain
         //Gets: q - a nonempty queue of integers.
         //Returns: The minimum value in the queue. Leaves q unchanged.
         public static int Min(Queue<int> q)//Q12a
-        {
-            return 0;
+        {//assuming not empty
+            if (q == null)
+                return -1;
+            Queue<int> clone = Clone(q);
+            int min = clone.Remove();
+
+            while (!clone.IsEmpty())
+            {
+                int current = clone.Remove();
+                if(min > current)
+                    min = current;
+            }
+            return min;
         }
 
         //Space:
@@ -295,8 +318,18 @@ namespace LinkChain
         //Gets: q - a nonempty queue of integers.
         //Returns: The maximum value in the queue. Leaves q unchanged.
         public static int Max(Queue<int> q)//Q12a
-        {
-            return 0;
+        {//assuming not empty
+            if(q == null)
+                return -1;
+            Queue<int> clone = Clone(q);
+            int max = clone.Remove();
+            while (!clone.IsEmpty())
+            {
+                int current = clone.Remove();
+                if(max < current)
+                    max = current;
+            }
+            return max;
         }
 
         //Space:
@@ -305,7 +338,23 @@ namespace LinkChain
         //Returns: The minimum value, with its first appearance removed. The rest keep their order.
         public static int RemoveMin(Queue<int> q)//Q12b
         {
-            return 0;
+            if (q == null || q.IsEmpty())
+                return -1;
+
+            int min = Min(q);
+            int size = Size(q);
+            bool removed = false;
+
+            for (int i = 0; i < size; i++)
+            {
+                int value = q.Remove();
+                if (!removed && value == min)
+                    removed = true;
+                else
+                    q.Insert(value);
+            }
+
+            return min;
         }
 
         //Space:
@@ -314,6 +363,16 @@ namespace LinkChain
         //Returns: Nothing. Removes every appearance of x from the queue.
         public static void RemoveAll(Queue<int> q, int x)//Q13
         {
+            if (!q.IsEmpty() || q == null)
+                return;
+            int size = Size(q);
+
+            for (int i = 0; i < size; i++)
+            {
+                int value = q.Remove();
+                if (value != x)
+                    q.Insert(value);
+            }
         }
 
         //Space:
@@ -322,38 +381,104 @@ namespace LinkChain
         //Returns: Nothing. Keeps only the first appearance of each value, in the original order. [5, 3, 5, 2, 3, 5] becomes [5, 3, 2].
         public static void RemoveDuplicates(Queue<int> q)//Q14
         {
+            if (q == null)
+                return;
+
+            Queue<int> unique = new Queue<int>();
+            int uniqueCount = 0;
+
+            while (!q.IsEmpty())
+            {
+                int value = q.Remove();
+                bool alreadySeen = false;
+
+                for (int i = 0; i < uniqueCount; i++)
+                {
+                    int previous = unique.Remove();
+                    if (previous == value)
+                        alreadySeen = true;
+                    unique.Insert(previous);
+                }
+
+                if (!alreadySeen)
+                {
+                    unique.Insert(value);
+                    uniqueCount++;
+                }
+            }
+
+            while (!unique.IsEmpty())
+                q.Insert(unique.Remove());
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the stack.
+        //Time: O(n), because each item is pushed and popped once.
         //Gets: q - a queue of T.
-        //Returns: Nothing. Reverses the order of the items in q using a stack.
+        //Returns: Nothing. Reverses q in place using a stack.
         public static void ReverseWithStack<T>(Queue<T> q)//Q15a
         {
+            if (q == null || q.IsEmpty())
+                return;
+
+            Stack<T> stack = new Stack<T>();
+            while (!q.IsEmpty())
+                stack.Push(q.Remove());
+
+            while (!stack.IsEmpty())
+                q.Insert(stack.Pop());
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the linked list.
+        //Time: O(n), because each item is added to the list and read once.
         //Gets: q - a queue of T.
-        //Returns: Nothing. Reverses the order of the items in q using a linked list.
+        //Returns: Nothing. Reverses q in place using a linked list.
         public static void ReverseWithList<T>(Queue<T> q)//Q15b
         {
+            if (q == null || q.IsEmpty())
+                return;
+
+            Node<T> head = null;
+            while (!q.IsEmpty())
+                head = new Node<T>(q.Remove(), head);
+
+            while (head != null)
+            {
+                q.Insert(head.GetValue());
+                head = head.GetNext();
+            }
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the array and the helper queue used by Size.
+        //Time: O(n), because Size and both array passes are linear.
         //Gets: q - a queue of T.
-        //Returns: Nothing. Reverses the order of the items in q using an array.
+        //Returns: Nothing. Reverses q in place using an array.
         public static void ReverseWithArray<T>(Queue<T> q)//Q15c
         {
+            if (q == null || q.IsEmpty())
+                return;
+
+            int size = Size(q);
+            T[] items = new T[size];
+
+            for (int i = 0; i < size; i++)
+                items[i] = q.Remove();
+
+            for (int i = size - 1; i >= 0; i--)
+                q.Insert(items[i]);
         }
 
-        //Space:
-        //Time:
+        //Space: O(1) for the recursive calls.
+        //Time: O(n), because each call removes and reinserts one item.
         //Gets: q - a queue of T.
-        //Returns: Nothing. Reverses the order of the items in q with no extra data structure (recursion).
+        //Returns: Nothing. Reverses q in place using recursion.
         public static void ReverseRec<T>(Queue<T> q)//Q15d
         {
+            if (q == null || q.IsEmpty())
+                return;
+
+            T value = q.Remove();
+            ReverseRec(q);
+            q.Insert(value);
         }
 
         //Space:
