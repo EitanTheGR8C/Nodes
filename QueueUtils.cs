@@ -107,8 +107,8 @@ namespace LinkChain
             return size;
         }
 
-        //Space: 
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a queue of integers.
         //Returns: The sum (0 if empty). Leaves q unchanged.
         public static int Sum(Queue<int> q)//Q5
@@ -124,8 +124,8 @@ namespace LinkChain
             return sum;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a queue of integers, x - a value to look for.
         //Returns: True if x is in the queue. Leaves q unchanged.
         public static bool IsExist(Queue<int> q, int x)//Q6
@@ -142,8 +142,8 @@ namespace LinkChain
             return false;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a queue of integers, x - a value to count.
         //Returns: How many times x appears. Leaves q unchanged.
         public static int Count(Queue<int> q, int x)//Q7
@@ -161,8 +161,8 @@ namespace LinkChain
             return cnt;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers.
         //Returns: The value of the last item in the queue. Leaves q unchanged.
         public static int Last(Queue<int> q)//Q8a
@@ -177,8 +177,8 @@ namespace LinkChain
             return last;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers.
         //Returns: Nothing. Moves the last item to the head of the queue.
         public static void LastToHead(Queue<int> q)//Q8b
@@ -190,8 +190,8 @@ namespace LinkChain
             }
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1).
         //Returns: The value at position n. Define what happens for an invalid position. Leaves q unchanged.
         public static int GetAt(Queue<int> q, int n)//Q9
@@ -210,8 +210,8 @@ namespace LinkChain
             return value;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1), x - a value to insert.
         //Returns: Nothing. Inserts x at position n. Define what happens for an invalid position.
         public static void InsertAt(Queue<int> q, int n, int x)//Q9
@@ -229,8 +229,8 @@ namespace LinkChain
                 q.Insert(x);
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1).
         //Returns: The removed value. Removes the item at position n. Define what happens for an invalid position.
         public static int RemoveAt(Queue<int> q, int n)//Q9
@@ -250,8 +250,8 @@ namespace LinkChain
             return value;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a queue of integers.
         //Returns: True if the queue is sorted ascending (smallest at the head). Empty and single-item queues count as sorted. Leaves q unchanged.
         public static bool IsSorted(Queue<int> q)//Q10
@@ -272,8 +272,8 @@ namespace LinkChain
             return true;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers sorted ascending, x - a value to insert.
         //Returns: Nothing. Inserts x so the queue stays sorted.
         public static void InsertSorted(Queue<int> q, int x)//Q11
@@ -293,8 +293,8 @@ namespace LinkChain
                 q.Insert(x);
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a nonempty queue of integers.
         //Returns: The minimum value in the queue. Leaves q unchanged.
         public static int Min(Queue<int> q)//Q12a
@@ -313,8 +313,8 @@ namespace LinkChain
             return min;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the cloned queue.
+        //Time: O(n) to clone the queue and scan its items.
         //Gets: q - a nonempty queue of integers.
         //Returns: The maximum value in the queue. Leaves q unchanged.
         public static int Max(Queue<int> q)//Q12a
@@ -332,8 +332,8 @@ namespace LinkChain
             return max;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the temporary queues used by Min and Size.
+        //Time: O(n) to find the minimum, count the items, and make one pass to remove it.
         //Gets: q - a nonempty queue of integers.
         //Returns: The minimum value, with its first appearance removed. The rest keep their order.
         public static int RemoveMin(Queue<int> q)//Q12b
@@ -357,8 +357,8 @@ namespace LinkChain
             return min;
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queue used by Size.
+        //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, x - a value to remove.
         //Returns: Nothing. Removes every appearance of x from the queue.
         public static void RemoveAll(Queue<int> q, int x)//Q13
@@ -375,8 +375,8 @@ namespace LinkChain
             }
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the queue of distinct values.
+        //Time: O(n^2) in the worst case, since each item may be compared with all previously kept values.
         //Gets: q - a queue of integers.
         //Returns: Nothing. Keeps only the first appearance of each value, in the original order. [5, 3, 5, 2, 3, 5] becomes [5, 3, 2].
         public static void RemoveDuplicates(Queue<int> q)//Q14
@@ -520,8 +520,8 @@ namespace LinkChain
             return copy;
         }
 
-        //Space:
-        //Time: O(n + m) - takes each item of the two queues once.
+        //Space: O(n + m) for the result queue and temporary queues used by RemoveMin.
+        //Time: O((n + m)^2) in the worst case, since repeated RemoveMin calls scan the remaining items.
         //Gets: q1 and q2 - two queues of integers, both sorted ascending.
         //Returns: One sorted queue with all the items of both. The originals do not have to be kept.
         public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)//Q17
@@ -552,15 +552,15 @@ namespace LinkChain
             {
                 merged.Insert(RemoveMin(q1));
             }
-            while (q2.IsEmpty())
+            while (!q2.IsEmpty())
             {
                 merged.Insert(RemoveMin(q2));
             }
             return merged;
         }
 
-        //Space:
-        //Time:
+        //Space: O(1) because no extra data structure is used.
+        //Time: O(k) because the head is moved to the end k times.
         //Gets: q - a queue of T, k - how many times to move the head item to the end.
         //Returns: Nothing. [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].
         public static void Rotate<T>(Queue<T> q, int k)//Q18
