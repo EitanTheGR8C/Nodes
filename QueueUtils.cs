@@ -481,21 +481,43 @@ namespace LinkChain
             q.Insert(value);
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the helper queues.
+        //Time: O(n^2), because RemoveMin scans the remaining items each time.
         //Gets: q - a queue of integers.
-        //Returns: Nothing. Sorts the original queue ascending. Helper queue allowed, no array (hint: RemoveMin).
+        //Returns: Nothing. Sorts q in ascending order.
         public static void Sort(Queue<int> q)//Q16a
         {
+            if (q == null || q.IsEmpty())
+                return;
+
+            Queue<int> sorted = new Queue<int>();
+            while (!q.IsEmpty())
+                sorted.Insert(RemoveMin(q));
+
+            while (!sorted.IsEmpty())
+                q.Insert(sorted.Remove());
         }
 
-        //Space:
-        //Time:
+        //Space: O(n) for the copy and the helper queues.
+        //Time: O(n^2), because copying is O(n) and sorting the copy is O(n^2).
         //Gets: q - a queue of integers.
-        //Returns: A new sorted queue. The original stays unchanged.
+        //Returns: A new sorted queue. Leaves q unchanged.
         public static Queue<int> SortedCopy(Queue<int> q)//Q16b
         {
-            return null;
+            Queue<int> copy = new Queue<int>();
+            if (q == null)
+                return copy;
+
+            int size = Size(q);
+            for (int i = 0; i < size; i++)
+            {
+                int value = q.Remove();
+                q.Insert(value);
+                copy.Insert(value);
+            }
+
+            Sort(copy);
+            return copy;
         }
 
         //Space:
@@ -504,7 +526,37 @@ namespace LinkChain
         //Returns: One sorted queue with all the items of both. The originals do not have to be kept.
         public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)//Q17
         {
-            return null;
+            if(q1 == null)
+                return q2;
+            if (q2 == null)
+                return q1;
+            
+            Queue<int> merged = new Queue<int>();
+            while (!q1.IsEmpty() && !q2.IsEmpty())
+            {
+                int value1 = RemoveMin(q1);
+                int value2 = RemoveMin(q2);
+                if (value1 < value2)
+                {
+                    merged.Insert(value1);
+                    q2.Insert(value2);
+                }
+                else
+                {
+                    merged.Insert(value2);
+                    q1.Insert(value1);
+                }
+                    
+            }
+            while (!q1.IsEmpty())
+            {
+                merged.Insert(RemoveMin(q1));
+            }
+            while (q2.IsEmpty())
+            {
+                merged.Insert(RemoveMin(q2));
+            }
+            return merged;
         }
 
         //Space:
@@ -513,6 +565,12 @@ namespace LinkChain
         //Returns: Nothing. [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].
         public static void Rotate<T>(Queue<T> q, int k)//Q18
         {
+            if (k == 0 || q == null || q.IsEmpty())
+                return;
+            for (int i = 0; i < k; i++)
+            {
+                q.Insert(q.Remove());
+            }
         }
     }
 }
