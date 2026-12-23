@@ -38,7 +38,7 @@ namespace LinkChain
                 return;
             if (to == null)
             {
-                from = null;
+                from = new Queue<T>();
                 return;
             }
             while (!from.IsEmpty())
