@@ -99,8 +99,8 @@ namespace LinkChain
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a sentinel value, no extra data structure.
         public static int SizeSentinel<T>(Queue<T> q, T sentinel)
         {
-            if (q == null || q.IsEmpty())
-                return 0;
+            if (q == null) return -1;
+            if (q.IsEmpty()) return 0;
 
             q.Insert(sentinel);
             int count = 0;
@@ -553,11 +553,14 @@ namespace LinkChain
         // Gets: two queues sorted from smallest to largest. Null counts as empty.
         // Returns: a sorted queue with all items from both queues, including duplicates.
         // Any non-null input queue is emptied.
-        public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)
+        public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)//Q17
         {
+            if (q1 == null) return q2;
+            if (q2 == null) return q1;
+
             Queue<int> merged = new Queue<int>();
 
-            while (q1 != null && q2 != null && !q1.IsEmpty() && !q2.IsEmpty())
+            while (!q1.IsEmpty() && !q2.IsEmpty())
             {
                 if (q1.Head() <= q2.Head())
                     merged.Insert(q1.Remove());
@@ -579,7 +582,7 @@ namespace LinkChain
         // Gets: a queue and the number of positions to rotate left.
         // Moves the first k items to the back, in order, ignoring full laps.
         // Null, empty, or k <= 0: no change.
-        public static void Rotate<T>(Queue<T> q, int k)
+        public static void Rotate<T>(Queue<T> q, int k)//Q19
         {
             if (q == null || q.IsEmpty() || k <= 0)
                 return;
