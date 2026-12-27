@@ -52,6 +52,9 @@ namespace LinkChain
         //Time: O(n) - goes over all nodes in q.
         //Gets: q - a queue of T.
         //Returns: A separate queue with the same values in the same order. Leaves q unchanged.
+        //Explanation:
+        //  Queue<int> copy = q; copies the reference, not the queue.
+        //  Both variables point to the same queue, so changing one changes what the other sees.
         public static Queue<T> Clone<T>(Queue<T> q)//Q3
         {
             if (q == null)
@@ -92,23 +95,24 @@ namespace LinkChain
 
         //Space: O(1) - creates only 1 node (sentinel).
         //Time: O(n) - goes over all nodes in q.
-        //Gets: q - a queue of T.
+        //Gets: q and a sentinel value that does not appear in q.
         //Returns: The number of items (0 if empty). Leaves q unchanged. Uses a sentinel value, no extra data structure.
-        public static int SizeSentinel<T>(Queue<T> q)//Q4 second way
+        public static int SizeSentinel<T>(Queue<T> q, T sentinel)
         {
-            if(q == null) 
-                return -1;
-            T sentinel = default(T);
+            if (q == null || q.IsEmpty())
+                return 0;
+
             q.Insert(sentinel);
-            int size = 0;
-            T value = q.Remove();
-            while (!value.Equals(sentinel))
+            int count = 0;
+
+            while (!object.Equals(q.Head(), sentinel))
             {
-                size++;
-                q.Insert(value);
-                value = q.Remove();
+                q.Insert(q.Remove());
+                count++;
             }
-            return size;
+
+            q.Remove();
+            return count;
         }
 
         //Space: O(n) for the cloned queue.
@@ -200,6 +204,7 @@ namespace LinkChain
         //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1).
         //Returns: The value at position n. Define what happens for an invalid position. Leaves q unchanged.
+        //If n < 1 or n > size, returns -1 and leaves the queue unchanged.
         public static int GetAt(Queue<int> q, int n)//Q9
         {
             int size = Size(q);
@@ -220,6 +225,7 @@ namespace LinkChain
         //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1), x - a value to insert.
         //Returns: Nothing. Inserts x at position n. Define what happens for an invalid position.
+        //If n is an invalid position, leaves the queue unchanged.
         public static void InsertAt(Queue<int> q, int n, int x)//Q9
         {
             int size = Size(q);
@@ -239,6 +245,7 @@ namespace LinkChain
         //Time: O(n) to count the items and make at most one pass over the queue.
         //Gets: q - a queue of integers, n - a position (first position is 1).
         //Returns: The removed value. Removes the item at position n. Define what happens for an invalid position.
+        //If n < 1 or n > size, returns -1 and leaves the queue unchanged.
         public static int RemoveAt(Queue<int> q, int n)//Q9
         {
             int size = Size(q);
@@ -419,6 +426,13 @@ namespace LinkChain
                 q.Insert(unique.Remove());
         }
 
+        // === For Q15 ===
+        // All four versions take O(n) time and O(n) extra space.
+        // The stack gives the items back in reverse order when popped.
+        // The array stores the items, then reads them from last to first.
+        // The linked list adds each item at the front, reversing the order.
+        // Recursion inserts the items as the calls return, using O(n) call stack space.
+
         //Space: O(n) for the stack.
         //Time: O(n), because each item is pushed and popped once.
         //Gets: q - a queue of T.
@@ -490,7 +504,9 @@ namespace LinkChain
         }
 
         //Space: O(n) for the helper queues.
-        //Time: O(n^2), because RemoveMin scans the remaining items each time.
+        // Time: O(n^2). Each RemoveMin scans the remaining queue,
+        // so the total work is n + (n - 1) + ... + 1.
+        // An already sorted queue still takes O(n^2) because RemoveMin scans it anyway.
         //Gets: q - a queue of integers.
         //Returns: Nothing. Sorts q in ascending order.
         public static void Sort(Queue<int> q)//Q16a
@@ -507,7 +523,9 @@ namespace LinkChain
         }
 
         //Space: O(n) for the copy and the helper queues.
-        //Time: O(n^2), because copying is O(n) and sorting the copy is O(n^2).
+        // Time: O(n^2). Each RemoveMin scans the remaining queue,
+        // so the total work is n + (n - 1) + ... + 1.
+        // An already sorted queue still takes O(n^2) because RemoveMin scans it anyway.
         //Gets: q - a queue of integers.
         //Returns: A new sorted queue. Leaves q unchanged.
         public static Queue<int> SortedCopy(Queue<int> q)//Q16b
@@ -528,57 +546,49 @@ namespace LinkChain
             return copy;
         }
 
-        //Space: O(n + m) for the result queue and temporary queues used by RemoveMin.
-        //Time: O((n + m)^2) in the worst case, since repeated RemoveMin calls scan the remaining items.
-        //Gets: q1 and q2 - two queues of integers, both sorted ascending.
-        //Returns: One sorted queue with all the items of both. The originals do not have to be kept.
-        public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)//Q17
+        // Time: O(n + m), because each item is removed and inserted once.
+        // Space: O(n + m) for the result, O(1) besides the result.
+        // A generic version could use where T : IComparable<T>
+        // and CompareTo to compare the two front items.
+        // Gets: two queues sorted from smallest to largest. Null counts as empty.
+        // Returns: a sorted queue with all items from both queues, including duplicates.
+        // Any non-null input queue is emptied.
+        public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)
         {
-            if(q1 == null)
-                return q2;
-            if (q2 == null)
-                return q1;
-            
             Queue<int> merged = new Queue<int>();
-            while (!q1.IsEmpty() && !q2.IsEmpty())
+
+            while (q1 != null && q2 != null && !q1.IsEmpty() && !q2.IsEmpty())
             {
-                int value1 = RemoveMin(q1);
-                int value2 = RemoveMin(q2);
-                if (value1 < value2)
-                {
-                    merged.Insert(value1);
-                    q2.Insert(value2);
-                }
+                if (q1.Head() <= q2.Head())
+                    merged.Insert(q1.Remove());
                 else
-                {
-                    merged.Insert(value2);
-                    q1.Insert(value1);
-                }
-                    
+                    merged.Insert(q2.Remove());
             }
-            while (!q1.IsEmpty())
-            {
-                merged.Insert(RemoveMin(q1));
-            }
-            while (!q2.IsEmpty())
-            {
-                merged.Insert(RemoveMin(q2));
-            }
+
+            while (q1 != null && !q1.IsEmpty())
+                merged.Insert(q1.Remove());
+
+            while (q2 != null && !q2.IsEmpty())
+                merged.Insert(q2.Remove());
+
             return merged;
         }
 
-        //Space: O(1) because no extra data structure is used.
-        //Time: O(k) because the head is moved to the end k times.
-        //Gets: q - a queue of T, k - how many times to move the head item to the end.
-        //Returns: Nothing. [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].
-        public static void Rotate<T>(Queue<T> q, int k)//Q18
+        // Time: O(n). Size counts n items, then there are fewer than n moves.
+        // Space: O(n) for the helper queue used by Size.
+        // Gets: a queue and the number of positions to rotate left.
+        // Moves the first k items to the back, in order, ignoring full laps.
+        // Null, empty, or k <= 0: no change.
+        public static void Rotate<T>(Queue<T> q, int k)
         {
-            if (k == 0 || q == null || q.IsEmpty())
+            if (q == null || q.IsEmpty() || k <= 0)
                 return;
+
+            int n = Size(q);
+            k = k % n;
+
             for (int i = 0; i < k; i++)
-            {
                 q.Insert(q.Remove());
-            }
         }
     }
 }
