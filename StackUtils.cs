@@ -298,7 +298,7 @@ namespace LinkChain
         //Returns: Nothing. Moves the top value to the bottom and keeps the rest in order.
         public static void MoveTopToBottom<T>(Stack<T> s)//Q10
         {
-            if (s == null)
+            if (s == null || s.IsEmpty())//if not assuming empty or null
                 return;
             T value = s.Pop();
             InsertBottom(s, value);
@@ -310,7 +310,7 @@ namespace LinkChain
         //Returns: Nothing. Moves the bottom value to the top and keeps the rest in order.
         public static void MoveBottomToTop<T>(Stack<T> s)//Q11
         {
-            if (s == null)
+            if (s == null || s.IsEmpty())//if not assuming empty or null
                 return;
             T bottom = RemoveBottom(s);
             s.Push(bottom);
