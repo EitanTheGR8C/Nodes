@@ -121,7 +121,7 @@ namespace LinkChain
 
             CheckQueue("Clone null", QueueUtils.Clone<int>(null) == null);
             CheckQueue("Size null", QueueUtils.Size<int>(null) == -1);
-            CheckQueue("SizeSentinel null", QueueUtils.SizeSentinel<int>(null) == -1);
+            CheckQueue("SizeSentinel null", QueueUtils.SizeSentinel<int>(null, -999) == -1);
             CheckQueue("Sum null", QueueUtils.Sum(null) == -1);
             CheckQueue("IsExist null", !QueueUtils.IsExist(null, 5));
             CheckQueue("Count null", QueueUtils.Count(null, 5) == -1);
@@ -219,8 +219,8 @@ namespace LinkChain
         {
             Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 2, 3 });
 
-            bool c1 = CheckQueue("SizeSentinel 3 items", QueueUtils.SizeSentinel(q) == 3);
-            bool c2 = CheckQueue("SizeSentinel empty", QueueUtils.SizeSentinel(new Queue<int>()) == 0);
+            bool c1 = CheckQueue("SizeSentinel 3 items", QueueUtils.SizeSentinel(q, -999) == 3);
+            bool c2 = CheckQueue("SizeSentinel empty", QueueUtils.SizeSentinel(new Queue<int>(), -999) == 0);
             bool c3 = CheckQueue("SizeSentinel keeps queue", q.ToString() == "[1, 2, 3]");
 
             CheckQueue("SizeSentinel all", c1 && c2 && c3);
