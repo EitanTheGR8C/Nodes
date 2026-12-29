@@ -32,6 +32,10 @@ namespace LinkChain
         }
 
 
+
+        #region old checks
+
+        //Queue
         #region Queue
 
         static bool CheckQueue(string name, bool cond)
@@ -531,8 +535,9 @@ namespace LinkChain
         }
 
         #endregion Queue
+        //Queue
 
-
+        //Stack
         #region Stack
 
         static bool CheckStack(string name, bool cond)
@@ -640,7 +645,7 @@ namespace LinkChain
 
             CheckStack("GetSizeRec all", c1 && c2 && c3 && c4);
         }
-        
+
         static void TestSum()
         {
             Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 1, 2, 3 });
@@ -947,12 +952,6 @@ namespace LinkChain
             CheckStack("RemoveAll all", c1 && c2 && c3 && c4);
         }
         #endregion Stack
-
-
-        #region old checks
-
-        //Stack
-
         //Stack
 
         //Simple List
