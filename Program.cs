@@ -24,16 +24,194 @@ namespace LinkChain
             //NodeUtilsRecursiveTests.RunAll();// for node utils recursive
             //TestSimpleList(); //for Simple List (no extra)
             //TestAllSimpleList(); //for Simple List (with extra)
+            //TestAllStack(); // for StackUtils
+            //TestAllQueue(); // for QueueUtils
             #endregion old work
-            TestAllStack();
 
-            TestAllQueue();
+            TestAllStackQueue();
 
         }
 
 
+        #region Stack Queue
+
+
+        static bool CheckStackQueue(string name, bool cond)
+        {
+            if (cond)
+                Console.WriteLine("PASS: " + name);
+            else
+                Console.WriteLine("FAIL: " + name);
+            return cond;
+        }
+
+        static void TestAllStackQueue()
+        {
+            Console.WriteLine("============================= Test Stack Queue =============================");
+            TestSpread();
+            TestCompress();
+            TestIsCrazy();
+            TestMergeToChain();
+            TestIsInside();
+            TestTopStudents();
+            TestGroupByClass();
+            TestImproving();
+        }
+
+        static void TestSpread()
+        {
+            Queue<NumCount> nums = new Queue<NumCount>();
+            nums.Insert(new NumCount(3, 4));
+            nums.Insert(new NumCount(5, 1));
+            nums.Insert(new NumCount(8, 3));
+
+            Queue<int> spread = StackQueueUtils.Spread(nums);
+            Queue<int> empty = StackQueueUtils.Spread(new Queue<NumCount>());
+
+            bool c1 = CheckStackQueue("Spread values", spread != null && spread.ToString() == "[3, 3, 3, 3, 5, 8, 8, 8]");
+            bool c2 = CheckStackQueue("Spread empty", empty != null && empty.IsEmpty());
+
+            CheckStackQueue("Spread all", c1 && c2);
+        }
+
+        static void TestCompress()
+        {
+            Queue<int> ints = QueueUtils.CreateQueueFromArray(new int[] { 3, 3, 3, 3, 5, 8, 8, 8 });
+
+            Queue<NumCount> compressed = StackQueueUtils.Compress(ints);
+            Queue<NumCount> empty = StackQueueUtils.Compress(new Queue<int>());
+
+            bool c1 = CheckStackQueue("Compress values", compressed != null && compressed.ToString() == "[(3, 4), (5, 1), (8, 3)]");
+            bool c2 = CheckStackQueue("Compress empty", empty != null && empty.IsEmpty());
+
+            CheckStackQueue("Compress all", c1 && c2);
+        }
+
+        static void TestIsCrazy()
+        {
+            bool c1 = CheckStackQueue("IsCrazy growing runs", StackQueueUtils.IsCrazy(QueueUtils.CreateQueueFromArray(new int[] { 5, 5, 7, 7, 7, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 })));
+            bool c2 = CheckStackQueue("IsCrazy equal runs", !StackQueueUtils.IsCrazy(QueueUtils.CreateQueueFromArray(new int[] { 5, 5, 7, 7 })));
+            bool c3 = CheckStackQueue("IsCrazy empty", StackQueueUtils.IsCrazy(new Queue<int>()));
+
+            CheckStackQueue("IsCrazy all", c1 && c2 && c3);
+        }
+
+        static void TestMergeToChain()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 1, 4, 4, 9 });
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 12, 9, 4, 2 }); // 2 on top
+
+            Node<int> chain = StackQueueUtils.MergeToChain(q, s);
+
+            string v = "";
+            for (Node<int> pos = chain; pos != null; pos = pos.GetNext())
+                v += pos.GetValue() + ",";
+
+            bool c1 = CheckStackQueue("MergeToChain values", v == "1,2,4,9,12,");
+            bool c2 = CheckStackQueue("MergeToChain both empty", StackQueueUtils.MergeToChain(new Queue<int>(), new Stack<int>()) == null);
+
+            CheckStackQueue("MergeToChain all", c1 && c2);
+        }
+
+        static void TestIsInside()
+        {
+            Queue<int> q = QueueUtils.CreateQueueFromArray(new int[] { 5, 1, 1, 2, 7 });
+            Stack<int> s = StackUtils.CreateStackFromArray(new int[] { 2, 1 }); // 1 on top
+
+            bool c1 = CheckStackQueue("IsInside inside", StackQueueUtils.IsInside(q, s));
+            bool c2 = CheckStackQueue("IsInside not inside", !StackQueueUtils.IsInside(q, StackUtils.CreateStackFromArray(new int[] { 7, 1 })));
+            bool c3 = CheckStackQueue("IsInside empty stack", StackQueueUtils.IsInside(q, new Stack<int>()));
+            bool c4 = CheckStackQueue("IsInside keeps queue", q.ToString() == "[5, 1, 1, 2, 7]");
+            bool c5 = CheckStackQueue("IsInside keeps stack", s.ToString() == "[1, 2]");
+
+            CheckStackQueue("IsInside all", c1 && c2 && c3 && c4 && c5);
+        }
+
+        static void TestTopStudents()
+        {
+            Queue<Student> q = new Queue<Student>();
+            q.Insert(new Student("Noa", "יא 1", 95));
+            q.Insert(new Student("Dan", "יא 2", 80));
+            q.Insert(new Student("Lia", "יא 1", 95));
+
+            Stack<Student> top = StackQueueUtils.TopStudents(q);
+            Stack<Student> none = StackQueueUtils.TopStudents(new Queue<Student>());
+
+            bool c1 = CheckStackQueue("TopStudents first", top != null && !top.IsEmpty() && top.Pop().GetName() == "Noa");
+            bool c2 = CheckStackQueue("TopStudents second", top != null && !top.IsEmpty() && top.Pop().GetName() == "Lia");
+            bool c3 = CheckStackQueue("TopStudents only the best", top != null && top.IsEmpty());
+            bool c4 = CheckStackQueue("TopStudents keeps queue", QueueUtils.Size(q) == 3);
+            bool c5 = CheckStackQueue("TopStudents empty queue", none != null && none.IsEmpty());
+
+            CheckStackQueue("TopStudents all", c1 && c2 && c3 && c4 && c5);
+        }
+
+        static void TestGroupByClass()
+        {
+            Queue<Student> q = new Queue<Student>();
+            q.Insert(new Student("Noa", "יא 1", 95));
+            q.Insert(new Student("Dan", "יא 2", 80));
+            q.Insert(new Student("Lia", "יא 1", 95));
+
+            Node<ClassGroup> groups = StackQueueUtils.GroupByClass(q);
+
+            int count = 0;
+            for (Node<ClassGroup> pos = groups; pos != null; pos = pos.GetNext())
+                count++;
+
+            // once ClassGroup has gets, also check the class names and who is inside each group
+            bool c1 = CheckStackQueue("GroupByClass two groups", count == 2);
+            bool c2 = CheckStackQueue("GroupByClass keeps queue", QueueUtils.Size(q) == 3);
+
+            CheckStackQueue("GroupByClass all", c1 && c2);
+        }
+
+        static void TestImproving()
+        {
+            Stack<int> noa = new Stack<int>();
+            noa.Push(70);
+            noa.Push(85);
+            noa.Push(90);
+            noa.Push(95);
+            Stack<int> dan = new Stack<int>();
+            dan.Push(60);
+            dan.Push(80);
+            dan.Push(80);
+            Stack<int> lia = new Stack<int>();
+            lia.Push(60);
+            lia.Push(75);
+
+            Queue<Learner> q = new Queue<Learner>();
+            q.Insert(new Learner("Noa", noa));
+            q.Insert(new Learner("Dan", dan));
+            q.Insert(new Learner("Lia", lia));
+
+            Node<string> names = StackQueueUtils.Improving(q);
+
+            string v = "";
+            for (Node<string> pos = names; pos != null; pos = pos.GetNext())
+                v += pos.GetValue() + ",";
+
+            bool c1 = CheckStackQueue("Improving names", v == "Noa,");
+            bool c2 = CheckStackQueue("Improving keeps grades", noa.ToString() == "[95, 90, 85, 70]" && dan.ToString() == "[80, 80, 60]");
+            bool c3 = CheckStackQueue("Improving keeps queue", QueueUtils.Size(q) == 3);
+
+            CheckStackQueue("Improving all", c1 && c2 && c3);
+        }
+
+        #endregion Stack Queue
+
+
+
+
+
+
+
 
         #region old checks
+
+
+
 
         //Queue
         #region Queue
