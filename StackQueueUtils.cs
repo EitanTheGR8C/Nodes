@@ -23,12 +23,18 @@ namespace LinkChain
             if(q == null)//null check
                 return null;
             Queue<int> queue = new Queue<int>();
+            Queue<NumCount> clone = QueueUtils.Clone(q);
 
-            if (q.IsEmpty())
-                return queue;
+            while (!clone.IsEmpty())
+            {
+                NumCount numCount = clone.Remove();
 
-            //continue here...
-            return null;
+                for (int i = 0; numCount.GetCount() > i; i++)
+                {
+                    queue.Insert(numCount.GetNum());
+                }
+            }
+            return queue;
         }
 
         // Question 20b - compress: each run of equal values becomes one NumCount
@@ -39,8 +45,33 @@ namespace LinkChain
         //Explanation:
         public static Queue<NumCount> Compress(Queue<int> q)//Q20b
         {
-            // TODO
-            return null;
+            if (q == null)//null check
+                return null;
+            Queue<NumCount> queueNumCount = new Queue<NumCount>();
+            Queue<int> clone = QueueUtils.Clone(q);
+            if(clone.IsEmpty())
+                return queueNumCount;
+            int last = clone.Remove();
+            if (clone.IsEmpty())
+            {
+                queueNumCount.Insert(new NumCount(last, 1));
+                return queueNumCount;
+            }
+            int cnt = 1;
+            while (!clone.IsEmpty())
+            {
+                int current = clone.Remove();
+                if(current == last) 
+                    cnt++;
+                else
+                {
+                    queueNumCount.Insert(new NumCount(last, cnt));
+                    cnt = 1;
+                }
+                last = current;
+            }
+            queueNumCount.Insert(new NumCount(last, cnt));
+            return queueNumCount;
         }
 
         // Question 34 - "crazy" queue check, one pass
@@ -51,7 +82,9 @@ namespace LinkChain
         //Explanation:
         public static bool IsCrazy(Queue<int> q)//Q34
         {
-            // TODO
+            if (q == null) //null check
+                return false;
+            //continue here
             return false;
         }
 
