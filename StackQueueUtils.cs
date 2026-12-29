@@ -20,7 +20,14 @@ namespace LinkChain
         //Explanation:
         public static Queue<int> Spread(Queue<NumCount> q)//Q20a
         {
-            // TODO
+            if(q == null)//null check
+                return null;
+            Queue<int> queue = new Queue<int>();
+
+            if (q.IsEmpty())
+                return queue;
+
+            //continue here...
             return null;
         }
 
@@ -56,7 +63,7 @@ namespace LinkChain
         //Explanation:
         public static Node<int> MergeToChain(Queue<int> q, Stack<int> s)//Q1
         {
-            // TODO
+            // TODOs
             return null;
         }
 
