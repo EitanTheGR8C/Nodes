@@ -84,31 +84,125 @@ namespace LinkChain
         {
             if (q == null) //null check
                 return false;
-            //continue here
-            return false;
+            Queue<int> clone = QueueUtils.Clone(q);
+            int lastLength = 0;
+
+            while (!clone.IsEmpty())
+            {
+                int value = clone.Remove();
+                int length = 1;
+
+                while (!clone.IsEmpty() && clone.Head() == value)
+                {
+                    clone.Remove();
+                    length++;
+                }
+
+                if (length <= lastLength)
+                    return false;
+                lastLength = length;
+            }
+            return true;
         }
 
         // Question 1 - merge a sorted queue and a sorted stack into one sorted chain, no duplicates, O(n+m)
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n + m)
+        //Space: O(n + m)
+        //Gets: a sorted queue and a sorted stack (smallest at head/top)
+        //Returns: a sorted chain of both, without duplicates
+        //Explanation: takes the smaller front value each time and adds it at the end of the chain
         public static Node<int> MergeToChain(Queue<int> q, Stack<int> s)//Q1
         {
-            // TODOs
-            return null;
+            if (q == null || s == null) //null check
+                return null;
+            Queue<int> qClone = QueueUtils.Clone(q);
+            Stack<int> sClone = StackUtils.Clone(s);
+            Node<int> first = null;
+            Node<int> last = null;
+            int value;
+
+            while (!qClone.IsEmpty() && !sClone.IsEmpty())
+            {
+                if (qClone.Head() < sClone.Top())
+                    value = qClone.Remove();
+                else
+                    value = sClone.Pop();
+
+                if (first == null)
+                {
+                    first = new Node<int>(value);
+                    last = first;
+                }
+                else if (last.GetValue() != value)
+                {
+                    last.SetNext(new Node<int>(value));
+                    last = last.GetNext();
+                }
+            }
+            while (!qClone.IsEmpty())
+            {
+                value = qClone.Remove();
+                if (first == null)
+                {
+                    first = new Node<int>(value);
+                    last = first;
+                }
+                else if (last.GetValue() != value)
+                {
+                    last.SetNext(new Node<int>(value));
+                    last = last.GetNext();
+                }
+            }
+            while (!sClone.IsEmpty())
+            {
+                value = sClone.Pop();
+                if (first == null)
+                {
+                    first = new Node<int>(value);
+                    last = first;
+                }
+                else if (last.GetValue() != value)
+                {
+                    last.SetNext(new Node<int>(value));
+                    last = last.GetNext();
+                }
+            }
+            return first;
         }
 
         // Question 2 - the stack items (head to bottom) appear in the queue as adjacent items, O(n*m)
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n * m) - for each of up to n start places we compare up to m items
+        //Space: O(n + m) - two clones and two arrays
+        //Gets: a queue and a stack (n items in the queue, m in the stack)
+        //Returns: true if the stack items (top to bottom) appear next to each other in the queue
+        //Explanation: copies both into arrays and tries every start place. q and s stay unchanged
         public static bool IsInside(Queue<int> q, Stack<int> s)//Q2
         {
-            // TODO
+            if (q == null || s == null) //null check
+                return false;
+
+            int n = QueueUtils.Size(q);
+            int m = StackUtils.GetSize(s);
+            int[] qArr = new int[n];
+            int[] sArr = new int[m];
+            Queue<int> qClone = QueueUtils.Clone(q);
+            Stack<int> sClone = StackUtils.Clone(s);
+
+            for (int i = 0; i < n; i++)
+                qArr[i] = qClone.Remove();
+
+            for (int i = 0; i < m; i++)
+                sArr[i] = sClone.Pop();
+
+            for (int start = 0; start <= n - m; start++)
+            {
+                int j = 0;
+                while (j < m && qArr[start + j] == sArr[j])
+                    j++;
+
+                if (j == m)
+                    return true;
+            }
             return false;
         }
 
@@ -120,8 +214,38 @@ namespace LinkChain
         //Explanation:
         public static Stack<Student> TopStudents(Queue<Student> q)//Q16
         {
-            // TODO
-            return null;
+            if (q == null)
+                return null;
+            Stack<Student> topStudents = new Stack<Student>();
+            if(q.IsEmpty())
+                return topStudents;
+
+            Student marker = new Student("", "", -1);
+            q.Insert(marker);
+
+            int max = -1;
+            while (q.Head() != marker)
+            {
+                Student currentStudent = q.Remove();
+                if (currentStudent.GetGrade() > max)
+                {
+                    while (!topStudents.IsEmpty())
+                    {
+                        topStudents.Pop();
+                    }
+                    max = currentStudent.GetGrade();
+                    topStudents.Push(currentStudent);
+                }
+                else if (currentStudent.GetGrade() == max)
+                {
+                    topStudents.Push(currentStudent);
+                }
+                q.Insert(currentStudent);
+            }
+            Stack<Student> result = new Stack<Student>();
+            while (!topStudents.IsEmpty())
+                result.Push(topStudents.Pop());
+            return result;
         }
 
         // Question 18 - chain of ClassGroup, classes by first appearance in the queue, O(n*c)
