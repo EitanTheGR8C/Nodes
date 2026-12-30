@@ -1,6 +1,6 @@
 # LinkChain
 
-A C# console project about **linked lists**. It is built around a generic `Node<T>` class and includes a library of list algorithms (iterative and recursive), a set of loop-free recursive exercises with a test suite, circular lists, chains with cycles (tortoise and hare), a copy constructor, a generic `SimpleList<T>` class, polynomial operations, and a few "real-world" exercises (marathon runners, cards, perfumes) that use linked lists as their data structure.
+A C# console project about **linked lists**. It is built around a generic `Node<T>` class and includes a library of list algorithms (iterative and recursive), a set of loop-free recursive exercises with a test suite, circular lists, chains with cycles (tortoise and hare), a copy constructor, a generic `SimpleList<T>` class, polynomial operations, a generic `Stack<T>` and `Queue<T>` with a library of stack and queue algorithms, and a few "real-world" exercises (marathon runners, cards, perfumes) that use linked lists as their data structure.
 
 ## Project Structure
 
@@ -8,6 +8,11 @@ A C# console project about **linked lists**. It is built around a generic `Node<
 LinkChain/
 ├── Node.cs          # Generic Node<T> class + copy constructor
 ├── SimpleList.cs    # Generic list built on Node<T> (saved position + tail)
+├── Stack.cs         # Generic stack built on Node<T>
+├── Queue.cs         # Generic queue built on Node<T> (head + tail)
+├── StackUtils.cs    # Stack exercises (build, size, sum, search, sort, reverse...)
+├── QueueUtils.cs    # Queue exercises (build, size, sum, search, sort, merge, rotate...)
+├── StackQueueUtils.cs # Mixed stack and queue exercises (Q20a to Q21) + Student, NumCount, Learner, ClassGroup
 ├── NodeUtils.cs     # List algorithms (build, print, sum, sort, merge, reverse...)
 ├── NodeUtilsRecursive.cs # Recursive list exercises (no loops)
 ├── NodeUtilsRecursiveTests.cs # Tests for NodeUtilsRecursive
@@ -182,20 +187,105 @@ Console.Write(list);       // Length: 2 ...
 #### Tests
 `Test_SimpleListSpeed`, `Test_SimpleList`, `Test_NonSequential`, `Test_Bounds` and `Test_SimpleListExtra` check the class. The speed test sums a long list by index (about 2 ms with the saved position). The extra test prints `OK` for `IndexOf`, `Contains`, `Insert` (start, middle, end, out of range) and `RemoveAt` (start, middle, end, out of range).
 
+### 10. Stack - `Stack.cs`
+A generic `Stack<T>` built on `Node<T>`. `head` is the top of the stack.
+
+| Member | What it does | Time |
+| --- | --- | --- |
+| `Stack()` | Creates an empty stack | O(1) |
+| `IsEmpty()` | `true` if the stack has no items | O(1) |
+| `Push(x)` | Adds `x` on top of the stack | O(1) |
+| `Pop()` | Removes and returns the top value. Assumes the stack is not empty | O(1) |
+| `Top()` | Returns the top value without removing it. Assumes the stack is not empty | O(1) |
+| `ToString()` | The stack from top to bottom, for example `[3, 2, 1]` | O(n) |
+
+`Pop` and `Top` do not check for an empty stack, so the caller has to check `IsEmpty` first.
+
+### 11. Queue - `Queue.cs`
+A generic `Queue<T>` built on `Node<T>`. It keeps `head` (the front) and `tail` (the back), so both ends are O(1).
+
+| Member | What it does | Time |
+| --- | --- | --- |
+| `Queue()` | Creates an empty queue | O(1) |
+| `IsEmpty()` | `true` if the queue has no items | O(1) |
+| `Insert(x)` | Adds `x` at the end of the queue | O(1) |
+| `Remove()` | Removes and returns the front value. Assumes the queue is not empty | O(1) |
+| `Head()` | Returns the front value without removing it. Assumes the queue is not empty | O(1) |
+| `ToString()` | The queue from the front, for example `[1, 2, 3]` | O(n) |
+
+`Remove` sets `tail` to `null` when the queue becomes empty, so an empty queue never keeps an old tail.
+
+### 12. Stack utilities - `StackUtils.cs`
+The stack assignment: 20 questions, most of them with an iterative version and a recursive version (the recursive one ends with `Rec`). Every method has the five-line comment block with its time, space, parameters and return value.
+
+- **Build / copy:** `CreateStackFromArray`, `Clone`
+- **Size / sum:** `GetSize`, `GetSizeRec`, `Sum`, `SumRec`
+- **Search / check:** `IsExist`, `IsExistRec`, `IsSorted`, `IsSortedRec`, `AreEqual`, `CountX`
+- **Move items:** `SpilledOn`, `InsertBottom`, `InsertBottomRec`, `RemoveBottom`, `MoveTopToBottom`, `MoveBottomToTop`
+- **Maximum:** `GetMax`, `RemoveMax`, `RemoveMaxRec`
+- **By position:** `InsertAtPos`, `RemoveAtPos`
+- **Sort / reverse:** `Reverse`, `BuildSorted`, `Sort`
+- **Remove:** `RemoveAll`
+
+Most methods leave the stack as it was: they work on a clone, or they pop the items and put them back in the same order. The methods that change the stack say so in their comment (`SpilledOn`, `InsertBottom`, `RemoveBottom`, `MoveTopToBottom`, `MoveBottomToTop`, `InsertAtPos`, `RemoveAtPos`, `Reverse`, `Sort`, `RemoveMax`, `RemoveAll`).
+
+Time is O(n) for almost every method. The exceptions are `Sort` and `BuildSorted` (O(n²)), `AreEqual` (O(n + m)) and `InsertAtPos` / `RemoveAtPos` (O(size) in the worst case).
+
+### 13. Queue utilities - `QueueUtils.cs`
+The queue assignment: 19 questions, some of them with more than one version. Same comment style as `StackUtils`.
+
+- **Build / copy / size:** `CreateQueueFromArray`, `Clone`, `Size`, `SizeSentinel`
+- **Move between queues:** `SpillOn`
+- **Sum / search / count:** `Sum`, `IsExist`, `Count`
+- **Ends:** `Last`, `LastToHead`
+- **By position:** `GetAt`, `InsertAt`, `RemoveAt`
+- **Order:** `IsSorted`, `InsertSorted`, `Min`, `Max`, `RemoveMin`
+- **Remove:** `RemoveAll`, `RemoveDuplicates`
+- **Reverse, four ways:** `ReverseWithStack`, `ReverseWithList`, `ReverseWithArray`, `ReverseRec`
+- **Sort / merge / rotate:** `Sort`, `SortedCopy`, `Merge`, `Rotate`
+
+`Size` uses a helper queue and `SizeSentinel` uses a sentinel value, so neither has to know the size in advance. `Clone` also explains why `Queue<int> copy = q;` is not a clone: both names point at the same queue.
+
+Most methods leave the queue as it was. The ones that change it say so: `SpillOn`, `LastToHead`, `InsertAt`, `RemoveAt`, `InsertSorted`, `RemoveMin`, `RemoveAll`, `RemoveDuplicates`, the four `Reverse` versions, `Sort`, `Merge` and `Rotate`.
+
+Time is O(n) for most methods. `RemoveDuplicates`, `Sort` and `SortedCopy` are O(n²), and `Merge` is O(n + m).
+
+### 14. Stack and queue exercises - `StackQueueUtils.cs`
+The current assignment: eight questions from the sheet, each with the five-line comment block (`Time`, `Space`, `Gets`, `Returns`, `Explanation`). The four helper classes `Student`, `NumCount`, `Learner` and `ClassGroup` are in the same file.
+
+| Method | Question | What it does | Time | Space |
+| --- | --- | --- | --- | --- |
+| `Spread` | 20a | Each `NumCount(num, count)` becomes `count` copies of `num` | O(n + k) | O(n + k) |
+| `Compress` | 20b | Each run of equal values becomes one `NumCount` | O(n) | O(n) |
+| `IsCrazy` | 34 | `true` if every run of equal values is longer than the run before it | O(n) | O(n) |
+| `MergeToChain` | 1 | Merges a sorted queue and a sorted stack into one sorted chain, without duplicates | O(n + m) | O(n + m) |
+| `IsInside` | 2 | `true` if the stack items appear next to each other in the queue | O(n * m) | O(n + m) |
+| `TopStudents` | 16 | Every student with the highest grade, the student closest to the head of the queue on top | O(n) | O(k) |
+| `GroupByClass` | 18 | A chain of `ClassGroup`, ordered by the first appearance of each class in the queue | O(n * c) | O(n) |
+| `Improving` | 21 | The names of the learners whose last three grades are strictly increasing | O(n) | O(n) |
+
+Here n and m are the numbers of items in the queue and in the stack, k is the number of items in the result, and c is the number of different classes.
+
+Every method leaves its input as it was. `Spread`, `Compress`, `IsInside` and `MergeToChain` work on clones (`IsInside` copies both inputs into arrays, `MergeToChain` clones the queue and the stack). `IsCrazy` moves the items into a temporary queue while it checks them and then moves them back, so it goes over the queue once. `TopStudents`, `GroupByClass` and `Improving` use a marker: an extra student or learner is put at the end of the queue, the method rotates the queue until the marker comes back to the front, and then removes the marker, so the queue is read once and ends up in its original order. `TopStudents` does that because the sheet asks for one pass.
+
+A null input returns `null` or `false`. An empty queue returns an empty stack or queue, `true` for `IsCrazy`, and `null` from `GroupByClass` and `Improving`. `MergeToChain` also returns `null` if either input is null.
+
+`TestAllStackQueue()` in the "Stack Queue" region of `Program.cs` runs one test method per question: `TestSpread`, `TestCompress`, `TestIsCrazy`, `TestMergeToChain`, `TestIsInside`, `TestTopStudents`, `TestGroupByClass` and `TestImproving`. Each check prints `PASS` or `FAIL` through `CheckStackQueue`, and every question ends with a combined check.
+
 ## Running the Project
 
 The repository currently contains source files but no `.sln` or `.csproj`. Use the existing local LinkChain project in Visual Studio, or add the source files to a compatible C# Console App project. When creating a new project, replace its generated entry-point code with this project's `Program.cs` rather than keeping two entry points. Some existing files use .NET Framework-specific namespaces, so a .NET Framework Console App is the closest match for the current sources.
 
-The current `Main` runs the recursive exercise tests:
+The current `Main` runs the stack and queue exercises:
 
 ```csharp
 static void Main(string[] args)
 {
-    TestAllSimpleList();;
+    TestAllStackQueue();
 }
 ```
 
-Older test calls remain commented out in `Program.cs`. To work on another section, disable the recursive call and enable the corresponding older test call, such as `PolynomialTests.RunAll()`, `TestChainCycles()` or `TestUtils.RunAll()`.
+Older test calls remain commented out in `Program.cs`. To work on another section, disable the current call and enable the corresponding older test call, such as `PolynomialTests.RunAll()`, `TestChainCycles()`, `TestAllStack()` or `TestUtils.RunAll()`.
 
 `TestChainCycles()` covers linear and cyclic chains, cycle measurements, breaking cycles and finding a middle node.
 
