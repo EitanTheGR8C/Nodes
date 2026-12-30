@@ -390,6 +390,20 @@ namespace LinkChain
     /// </summary>
     internal class ClassGroup
     {
-        // TODO: fields (class name + queue of students), constructor and gets
+        private string className;
+        private Queue<Student> students;
+        public ClassGroup(string className, Queue<Student> students)
+        {
+            this.className = className;
+            this.students = students;
+        }
+        public string GetClassName()
+        {
+            return className;
+        }
+        public Queue<Student> GetStudents()
+        {
+            return students;
+        }
     }
 }
