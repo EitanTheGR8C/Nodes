@@ -13,11 +13,11 @@ namespace LinkChain
     internal class StackQueueUtils
     {
         // Question 20a - spread: each num repeated count times
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n + k) - n items in q, k items in the result
+        //Space: O(n + k) - a clone of q and the new queue
+        //Gets: a queue of NumCount
+        //Returns: a queue where each number appears count times, in order (null for null)
+        //Explanation: goes over a clone and inserts each number count times, so q stays unchanged
         public static Queue<int> Spread(Queue<NumCount> q)//Q20a
         {
             if(q == null)//null check
@@ -38,11 +38,11 @@ namespace LinkChain
         }
 
         // Question 20b - compress: each run of equal values becomes one NumCount
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n) - one pass over the clone
+        //Space: O(n) - the clone and up to n NumCounts
+        //Gets: a queue of ints
+        //Returns: a queue of NumCount, one for each run of equal values (null for null)
+        //Explanation: counts how many times a value repeats in a row and adds a NumCount when it changes. q stays unchanged
         public static Queue<NumCount> Compress(Queue<int> q)//Q20b
         {
             if (q == null)//null check
@@ -75,34 +75,37 @@ namespace LinkChain
         }
 
         // Question 34 - "crazy" queue check, one pass
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n) - one pass over q, then restoring it
+        //Space: O(n) - the temp queue
+        //Gets: a queue of ints
+        //Returns: true if every run of equal values is longer than the run before it (an empty queue is true)
+        //Explanation: counts each run and compares it to the previous one. The items move to a temp queue and back, so q stays unchanged
         public static bool IsCrazy(Queue<int> q)//Q34
         {
             if (q == null) //null check
                 return false;
-            Queue<int> clone = QueueUtils.Clone(q);
+            Queue<int> temp = new Queue<int>();
             int lastLength = 0;
+            bool isCrazy = true;
 
-            while (!clone.IsEmpty())
+            while (!q.IsEmpty())
             {
-                int value = clone.Remove();
+                int value = q.Remove();
+                temp.Insert(value);
                 int length = 1;
 
-                while (!clone.IsEmpty() && clone.Head() == value)
+                while (!q.IsEmpty() && q.Head() == value)
                 {
-                    clone.Remove();
+                    temp.Insert(q.Remove());
                     length++;
                 }
 
                 if (length <= lastLength)
-                    return false;
+                    isCrazy = false;
                 lastLength = length;
             }
-            return true;
+            QueueUtils.SpillOn(temp, q); //restore q
+            return isCrazy;
         }
 
         // Question 1 - merge a sorted queue and a sorted stack into one sorted chain, no duplicates, O(n+m)
@@ -207,11 +210,11 @@ namespace LinkChain
         }
 
         // Question 16 - all students with the highest grade in the queue, one pass
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n) - one pass over q, each student is pushed and popped at most twice
+        //Space: O(n) - the two stacks
+        //Gets: a queue of students
+        //Returns: a stack of the students with the highest grade, the one closest to the head on top (null for null)
+        //Explanation: puts a marker at the end of q and rotates until it reaches the head. A higher grade empties the stack, an equal grade is pushed, then a second stack flips the order. q stays unchanged
         public static Stack<Student> TopStudents(Queue<Student> q)//Q16
         {
             if (q == null)
