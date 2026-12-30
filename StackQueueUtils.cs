@@ -242,6 +242,7 @@ namespace LinkChain
                 }
                 q.Insert(currentStudent);
             }
+            q.Remove();//the marker
             Stack<Student> result = new Stack<Student>();
             while (!topStudents.IsEmpty())
                 result.Push(topStudents.Pop());
