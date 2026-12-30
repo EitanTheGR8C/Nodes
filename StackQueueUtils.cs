@@ -249,27 +249,92 @@ namespace LinkChain
         }
 
         // Question 18 - chain of ClassGroup, classes by first appearance in the queue, O(n*c)
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n * c) - for each of the n students we search up to c classes
+        //Space: O(n)
+        //Gets: a queue of students
+        //Returns: a chain of ClassGroup, ordered by first appearance in the queue
+        //Explanation: finds the student's class in the chain, adds a new group if missing. q stays unchanged
         public static Node<ClassGroup> GroupByClass(Queue<Student> q)//Q18
         {
-            // TODO
-            return null;
+            if (q == null || q.IsEmpty())
+                return null;
+
+            Node<ClassGroup> first = null;
+            Node<ClassGroup> last = null;
+            Student marker = new Student("", "", -1);
+            q.Insert(marker);
+
+            while (q.Head() != marker)
+            {
+                Student student = q.Remove();
+                Node<ClassGroup> pos = first;
+
+                while (pos != null && pos.GetValue().GetClassName() != student.GetClass())
+                    pos = pos.GetNext();
+
+                if (pos == null) //new class
+                {
+                    ClassGroup group = new ClassGroup(student.GetClass(), new Queue<Student>());
+                    pos = new Node<ClassGroup>(group);
+
+                    if (first == null)
+                        first = pos;
+                    else
+                        last.SetNext(pos);
+                    last = pos;
+                }
+
+                pos.GetValue().GetStudents().Insert(student);
+                q.Insert(student);
+            }
+            q.Remove(); //the marker
+            return first;
         }
 
         // Question 21 - names of learners whose last 3 grades are strictly increasing
-        //Time:
-        //Space:
-        //Gets:
-        //Returns:
-        //Explanation:
+        //Time: O(n) - at most 3 grades per learner
+        //Space: O(n) - the chain of names
+        //Gets: a queue of learners (top of each stack = last grade)
+        //Returns: a chain of names whose last 3 grades are strictly increasing
+        //Explanation: looks at the top 3 grades and puts them back. q and the stacks stay unchanged
         public static Node<string> Improving(Queue<Learner> q)//Q21
         {
-            // TODO
-            return null;
+            if (q == null || q.IsEmpty())
+                return null;
+
+            Node<string> first = null;
+            Node<string> last = null;
+            Learner marker = new Learner("", null);
+            q.Insert(marker);
+
+            while (q.Head() != marker)
+            {
+                Learner learner = q.Remove();
+                Stack<int> grades = learner.GetGrades();
+
+                if (!grades.IsEmpty())
+                {
+                    int newest = grades.Pop();
+                    if (!grades.IsEmpty())
+                    {
+                        int middle = grades.Pop();
+                        if (!grades.IsEmpty() && newest > middle && middle > grades.Top())
+                        {
+                            Node<string> toAdd = new Node<string>(learner.GetName());
+                            if (first == null)
+                                first = toAdd;
+                            else
+                                last.SetNext(toAdd);
+                            last = toAdd;
+                        }
+                        grades.Push(middle);
+                    }
+                    grades.Push(newest);
+                }
+                q.Insert(learner);
+            }
+            q.Remove(); //the marker
+            return first;
         }
     }
 
